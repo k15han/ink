@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 | Kishan Chauhan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Lexend:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  h1, h2, h3, h4 { font-weight: 400; }
+
+  :root {
+    --bg:          #0a0a0a;
+    --bg2:         #111111;
+    --bg3:         #181818;
+    --border:      rgba(255,255,255,0.08);
+    --border-hover:rgba(255,255,255,0.18);
+    --text:        #f0ede6;
+    --text-muted:  rgba(240,237,230,0.45);
+    --text-mid:    rgba(240,237,230,0.72);
+    --accent:      #c8f55a;
+    --accent-dim:  rgba(200,245,90,0.12);
+    --blob-opacity: 0.20;
+    --serif:  'DM Serif Display', Georgia, serif;
+    --mono:   'DM Mono', monospace;
+    --sans:   'Lexend', sans-serif;
+  }
+
+  body.light-mode {
+    --bg:          #f5f4f0;
+    --bg2:         #eeece7;
+    --bg3:         #e4e2dc;
+    --border:      rgba(0,0,0,0.10);
+    --border-hover:rgba(0,0,0,0.22);
+    --text:        #111111;
+    --text-muted:  rgba(17,17,17,0.48);
+    --text-mid:    rgba(17,17,17,0.70);
+    --accent:      #1A5C2A;
+    --accent-dim:  rgba(26,92,42,0.09);
+    --blob-opacity: 0.18;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* ── AMBIENT ACCENT BLOB ── */
+  .blob {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 60vmax;
+    height: 60vmax;
+    background: radial-gradient(circle at center,
+      var(--accent) 0%,
+      transparent 65%);
+    opacity: var(--blob-opacity);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    transform: translate(-50%, -50%);
+    animation: drift 18s ease-in-out infinite alternate;
+    transition: opacity 0.3s, background 0.3s;
+  }
+
+  @keyframes drift {
+    0%   { transform: translate(-65%, -60%) scale(1);   }
+    25%  { transform: translate(-40%, -55%) scale(1.1); }
+    50%  { transform: translate(-50%, -40%) scale(0.95);}
+    75%  { transform: translate(-60%, -50%) scale(1.05);}
+    100% { transform: translate(-45%, -65%) scale(1);   }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none; }
+  }
+
+  /* ── THEME TOGGLE ── */
+  .theme-toggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.5rem;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: var(--bg2);
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    padding: 0;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .theme-toggle svg {
+    width: 16px; height: 16px;
+    fill: currentColor;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .theme-toggle:hover svg { transform: rotate(20deg); }
+  .icon-moon { display: block; }
+  .icon-sun  { display: none; }
+  body.light-mode .icon-moon { display: none; }
+  body.light-mode .icon-sun  { display: block; }
+
+  /* ── GRID BACKGROUND ── */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .grid-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, var(--bg) 100%);
+  }
+
+  /* ── MAIN STAGE ── */
+  .stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  /* ── 404 NUMBER ── solid accent fill */
+  .error-code {
+    font-family: var(--serif);
+    font-size: clamp(7rem, 22vw, 14rem);
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  /* ── LABEL ── */
+  .error-label {
+    font-family: var(--mono);
+    font-size: clamp(9px, 1.8vw, 11px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ── DIVIDER ── */
+  .error-rule {
+    width: 40px;
+    height: 0.5px;
+    background: var(--border-hover);
+    margin: 0 auto 2rem;
+  }
+
+  /* ── HEADING ── */
+  .error-heading {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 1rem;
+    max-width: 480px;
+  }
+
+  /* ── SUBTEXT ── */
+  .error-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 360px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* ── CTA BUTTON ── */
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bg);
+    background: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 2px;
+    padding: 0.85rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+  .btn-home::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--bg);
+    transition: left 0.28s cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+  .btn-home:hover { color: var(--accent); }
+  .btn-home:hover::before { left: 0; }
+  .btn-home span { position: relative; z-index: 1; }
+  .btn-home svg {
+    position: relative;
+    z-index: 1;
+    width: 13px; height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+    flex-shrink: 0;
+  }
+  .btn-home:hover svg { transform: translateX(-3px); }
+
+  /* ── FOOTER LOGO ── */
+  .error-logo {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .error-logo a {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .error-logo a:hover { color: var(--accent); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 480px) {
+    .theme-toggle { top: 1rem; right: 1rem; }
+    .stage { padding: 3rem 1.25rem; }
+    .blob { width: 90vmax; height: 90vmax; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ambient drifting accent blob -->
+<div class="blob"></div>
+
+<div class="grid-bg"></div>
+
+<!-- Theme toggle — only interactive control on this page -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="icon-sun"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0-16a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zm9-9a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1zM4 12a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2h1zm14.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM18.364 18.364a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 0 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414z"/></svg>
+</button>
+
+<main class="stage">
+  <div class="error-code">404</div>
+  <div class="error-label">Page Not Found</div>
+  <div class="error-rule"></div>
+  <h1 class="error-heading">This page doesn't exist.</h1>
+  <p class="error-sub">The link might be broken, the page may have moved, or you may have taken a wrong turn somewhere.</p>
+  <a href="/" class="btn-home">
+    <svg viewBox="0 0 14 14"><polyline points="9 2 4 7 9 12"/></svg>
+    <span>Back to Home</span>
+  </a>
+</main>
+
+<footer class="error-logo">
+  <a href="/">KC.</a>
+</footer>
+
+<script>
+  // ── THEME TOGGLE ──
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') document.body.classList.add('light-mode');
+
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+  });
+</script>
+
+</body>
+</html>
