@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The CRM Nobody Updates (And How to Fix It) | Marketing Ops Strategy</title>
+<meta name="description" content="Sales teams don't ignore CRMs because they're lazy. They ignore them because the CRM creates work without returning value. Here's how to reverse that.">
+<meta name="keywords" content="CRM strategy, marketing ops, HubSpot CRM, sales operations, CRM adoption, revenue operations, CRM automation, B2B marketing ops">
+<meta name="author" content="Kishan Chauhan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://kishan.pro/blog/crm-nobody-updates">
+<!-- Open Graph -->
+<meta property="og:title" content="The CRM Nobody Updates (And How to Fix It)">
+<meta property="og:description" content="Sales teams don't ignore CRMs because they're lazy — they ignore them because the CRM creates work without returning value.">
+<meta property="og:url" content="https://kishan.pro/blog/crm-nobody-updates">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kishan Chauhan">
+<meta property="og:image" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776053/2150038414_g6owxz.jpg">
+<meta property="og:image:secure_url" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776053/2150038414_g6owxz.jpg">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The CRM Nobody Updates (And How to Fix It)">
+<meta name="twitter:description" content="The CRM adoption problem isn't laziness. It's a value exchange problem.">
+<meta name="twitter:image" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776053/2150038414_g6owxz.jpg">
+<!-- Article Meta -->
+<meta property="article:author" content="Kishan Chauhan">
+<meta property="article:published_time" content="2024-01-01">
+<meta property="article:section" content="Marketing Ops">
+<meta property="article:tag" content="CRM">
+<meta property="article:tag" content="Sales Ops">
+<meta property="article:tag" content="Marketing Ops">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The CRM Nobody Updates (And How to Fix It)",
+  "description": "Sales teams don't ignore CRMs because they're lazy — the CRM creates work without returning value. Here's how to fix the value exchange.",
+  "author": {
+    "@type": "Person",
+    "name": "Kishan Chauhan"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kishan Chauhan"
+  },
+  "datePublished": "2024-01-01",
+  "dateModified": "2024-01-01",
+  "mainEntityOfPage": "https://kishan.pro/blog/crm-nobody-updates",
+  "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776053/2150038414_g6owxz.jpg"
+}
+</script>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Lexend:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  h1, h2, h3, h4 { font-weight: 400; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0ede6;
+    --text-muted: rgba(240,237,230,0.45);
+    --text-mid: rgba(240,237,230,0.72);
+    --accent: #c8f55a;
+    --accent-dim: rgba(200,245,90,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Lexend', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 4rem);
+    max-width: 1100px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    background: rgba(10,10,10,0.45);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent) !important;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.25s ease;
+  }
+
+  /* ── HAMBURGER BUTTON ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .nav-hamburger:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 14px;
+    height: 1.5px;
+    background: var(--text-mid);
+    border-radius: 2px;
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), opacity 0.2s, width 0.28s cubic-bezier(0.4,0,0.2,1);
+    transform-origin: center;
+  }
+  .nav-hamburger:hover span { background: var(--accent); }
+  .nav-hamburger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.is-open span:nth-child(2) { opacity: 0; width: 0; }
+  .nav-hamburger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ── MOBILE DRAWER ── */
+  .mobile-drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  .mobile-drawer-overlay.is-open { display: block; opacity: 1; }
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 101;
+    width: min(280px, 82vw);
+    height: 100dvh;
+    background: var(--bg2);
+    border-left: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  .mobile-drawer.is-open { transform: translateX(0); }
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+  .mobile-drawer-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .mobile-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .mobile-drawer-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .mobile-drawer-close svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .mobile-drawer-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+  }
+  .mobile-drawer-nav li a {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 0.85rem 0.5rem;
+    border-bottom: 0.5px solid var(--border);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .mobile-drawer-nav li:last-child a { border-bottom: none; }
+  .mobile-drawer-nav li a:hover { color: var(--text); padding-left: 0.85rem; }
+  .mobile-drawer-cta {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .mobile-drawer-cta a {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+  }
+  .mobile-drawer-cta .drawer-cta-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1.5px solid var(--accent);
+    transition: opacity 0.2s;
+  }
+  .mobile-drawer-cta .drawer-cta-primary:hover { opacity: 0.85; }
+
+  .nav-cta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+  .nav-cta span { position: relative; z-index: 1; }
+  .nav-cta:hover { color: var(--bg) !important; }
+  .nav-cta:hover::before { left: 0; }
+
+  /* ── HERO ── */
+  .post-hero {
+    padding: 10rem 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
+    pointer-events: none;
+  }
+  .post-hero > *:not(.post-hero-grid) { position: relative; z-index: 1; }
+  .post-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .post-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hover);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+  }
+  .post-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .post-read-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .post-meta-sep {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--border-hover);
+    flex-shrink: 0;
+  }
+  .post-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .post-title em { font-style: italic; color: var(--accent); }
+  .post-excerpt {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 640px;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .post-author-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .post-author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--border-hover);
+    flex-shrink: 0;
+  }
+  .post-author-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .post-author-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .post-author-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 0.1rem;
+  }
+
+  /* ── DIVIDER ── */
+  .post-divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    border: none;
+    border-top: 0.5px solid var(--border);
+  }
+
+  /* ── ARTICLE BODY ── */
+  .post-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 4rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 6rem;
+    align-items: start;
+  }
+  .post-content { min-width: 0; }
+
+  .post-content h2 {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--text);
+    margin: 2.75rem 0 1rem;
+  }
+  .post-content h2:first-child { margin-top: 0; }
+  .post-content h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text);
+    margin: 2rem 0 0.75rem;
+    font-style: italic;
+  }
+  .post-content p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+  }
+  .post-content strong { color: var(--text); font-weight: 500; }
+  .post-content em { color: var(--accent); font-style: italic; }
+
+  .post-content ul, .post-content ol {
+    margin: 0 0 1.4rem 1.25rem;
+    color: var(--text-mid);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .post-content li { margin-bottom: 0.5rem; }
+  .post-content li::marker { color: var(--accent); }
+
+  .post-content blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 0.75rem 0 0.75rem 1.25rem;
+    margin: 2rem 0;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .callout {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-left: 2px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 4px 4px 0;
+    margin: 2rem 0;
+  }
+  .callout-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .callout p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .stat-inline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    background: var(--accent-dim);
+    border: 0.5px solid rgba(200,245,90,0.2);
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 0.1rem;
+    vertical-align: middle;
+  }
+
+  /* ── SIDEBAR ── */
+  .post-sidebar {
+    position: sticky;
+    top: 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .sidebar-block {
+    border: 0.5px solid var(--border);
+    padding: 1.25rem;
+    border-radius: 4px;
+  }
+  .sidebar-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+  }
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .toc-list a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.2s;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .toc-list a::before {
+    content: '—';
+    color: var(--border-hover);
+    flex-shrink: 0;
+    font-size: 10px;
+    margin-top: 0.1rem;
+  }
+  .toc-list a:hover { color: var(--text); }
+  .toc-list a.active { color: var(--accent); }
+  .toc-list a.active::before { color: var(--accent); }
+
+  /* ── MOBILE TOC (collapsible) ── */
+  .toc-mobile { display: none; }
+  .toc-mobile[open] .toc-mobile-summary::after { transform: rotate(225deg); }
+  .toc-mobile-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.95rem 1.1rem;
+    user-select: none;
+  }
+  .toc-mobile-summary::-webkit-details-marker { display: none; }
+  .toc-mobile-summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    transform: rotate(45deg);
+    margin-right: 4px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .toc-mobile-body {
+    padding: 0.25rem 1.1rem 1.1rem;
+    border-top: 0.5px solid rgba(200,245,90,0.18);
+  }
+  .toc-mobile .toc-list { gap: 0.65rem; padding-top: 0.85rem; }
+  .toc-mobile .toc-list a { font-size: 13px; }
+  body.light-mode .toc-mobile-body { border-top-color: rgba(26,92,42,0.18); }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 0.5px solid var(--border-hover);
+    background: var(--bg3);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .post-footer {
+    border-top: 0.5px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 4rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .post-footer-left { }
+  .post-footer-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .post-footer-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    max-width: 380px;
+    line-height: 1.65;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hover);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-back:hover { border-color: var(--text-muted); background: var(--bg2); }
+
+  /* ── PROGRESS BAR ── */
+  .read-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { width: calc(100% - 2rem); top: 0.75rem; padding: 0.65rem 1rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    /* overlay display controlled by JS via .is-open class */
+    .post-hero { padding: 8rem 1.5rem 1.25rem; }
+    .post-author-row { border-bottom: none; padding-bottom: 0; }
+    .post-divider { padding: 0 1.5rem; }
+    .post-body { padding: 1.25rem 1.5rem 4rem; grid-template-columns: 1fr; gap: 2rem; }
+    .post-sidebar { position: static; }
+    .post-sidebar .sidebar-block.toc-desktop { display: none; }
+    .toc-mobile {
+      display: block;
+      background: var(--accent-dim);
+      border: 0.5px solid rgba(200,245,90,0.22);
+      border-radius: 4px;
+      order: -1;
+    }
+    body.light-mode .toc-mobile { border-color: rgba(26,92,42,0.22); }
+    .post-footer { padding: 2.5rem 1.5rem 4rem; flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .post-hero { padding: 6rem 1.25rem 1rem; }
+    .post-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+    .post-excerpt { font-size: 15px; }
+    .post-divider { padding: 0 1.25rem; }
+    .post-body { padding: 1rem 1.25rem 3rem; }
+    .post-footer { padding: 2rem 1.25rem 3rem; }
+  }
+
+  body.light-mode {
+    --bg: #FFFFFF;
+    --bg2: #EEEEEE;
+    --bg3: #E3E3E3;
+    --border: rgba(0,0,0,0.10);
+    --border-hover: rgba(0,0,0,0.22);
+    --text: #111111;
+    --text-muted: rgba(17,17,17,0.48);
+    --text-mid: rgba(17,17,17,0.70);
+    --accent: #1A5C2A;
+    --accent-dim: rgba(26,92,42,0.09);
+  }
+  body.light-mode nav {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 0.5px solid rgba(0,0,0,0.10);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  }
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .theme-toggle svg {
+    width: 16px; height: 16px;
+    fill: currentColor;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .theme-toggle:hover svg { transform: rotate(20deg); }
+  .icon-moon { display: block; }
+  .icon-sun  { display: none; }
+  body.light-mode .icon-moon { display: none; }
+  body.light-mode .icon-sun  { display: block; }
+  body.light-mode .stat-inline {
+    background: var(--accent-dim);
+    border-color: rgba(26,92,42,0.25);
+  }
+  body.light-mode .tag {
+    background: #1A5C2A;
+    border-color: #1A5C2A;
+    color: #FFFFFF;
+  }
+  body.light-mode .read-progress { background: #2E8B45; }
+  body.light-mode .post-footer {
+    background: #FFFFFF;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    border-top-color: rgba(0,0,0,0.10);
+  }
+  body.light-mode .post-footer-label { color: rgba(17,17,17,0.42); }
+  body.light-mode .post-footer-text { color: rgba(17,17,17,0.65); }
+  body.light-mode .btn-back {
+    color: #FFFFFF;
+    background: #111111;
+    border-color: #111111;
+  }
+  body.light-mode .btn-back:hover {
+    background: #2a2a2a;
+    border-color: #2a2a2a;
+  }
+
+  .get-in-touch {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .get-in-touch .arrow {
+    display: inline-block;
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .get-in-touch:hover .arrow {
+    transform: translateX(4px);
+  }
+</style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">KC.</a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#stack">Stack</a></li>
+    <li><a href="/#certifications">Certs</a></li>
+    <li><a href="/#articles">Articles</a></li>
+  </ul>
+  <div class="nav-right">
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0-16a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zm9-9a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1zM4 12a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2h1zm14.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM18.364 18.364a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 0 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414z"/></svg>
+    </button>
+    <a href="/#contact" class="nav-cta"><span>Let's Talk</span></a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- POST HERO -->
+<div class="post-hero">
+<div class="post-hero-grid"></div>
+  <div class="post-meta-row">
+    <span class="post-cat">Marketing Ops</span>
+    <span class="post-meta-sep"></span>
+    <span class="post-date">2024</span>
+    <span class="post-meta-sep"></span>
+    <span class="post-read-time">7 min read</span>
+  </div>
+
+  <h1 class="post-title">The CRM Nobody Updates<br><em>(And How to Fix It)</em></h1>
+
+  <p class="post-excerpt">
+    Sales teams don't ignore CRMs because they're lazy. They ignore them because the CRM creates work without returning value. Here's how to reverse that.
+  </p>
+
+  <div class="post-author-row">
+    <div class="post-author-avatar">
+      <img src="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776920/kishan_nxe9pq.jpg" alt="Kishan Chauhan">
+    </div>
+    <div>
+      <div class="post-author-name">Kishan Chauhan</div>
+      <div class="post-author-role">Growth Marketer & Marketing Ops</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="post-body">
+  <details class="toc-mobile">
+    <summary class="toc-mobile-summary">
+      <span>In this article</span>
+    </summary>
+    <div class="toc-mobile-body">
+      <ul class="toc-list">
+        <li><a href="#value-exchange">The Broken Value Exchange</a></li>
+        <li><a href="#what-reps-actually-need">What Reps Actually Need</a></li>
+        <li><a href="#the-fix">How to Fix It</a></li>
+        <li><a href="#automation">Where Automation Helps</a></li>
+        <li><a href="#data-quality">The Data Quality Payoff</a></li>
+        <li><a href="#before-you-rebuild">Before You Rebuild</a></li>
+      </ul>
+    </div>
+  </details>
+  <article class="post-content">
+
+    <p>Every RevOps conversation eventually arrives at the same complaint: the CRM data is bad. Deals sit in the wrong stage. Contact records haven't been touched in months. Activity logging is sporadic at best, absent at worst. Leadership can't trust the pipeline report because the pipeline report doesn't reflect reality.</p>
+    <p>The standard diagnosis is a people problem. Sales reps aren't disciplined enough. They need better training. They need to be held accountable. So the company runs another CRM training session, adds some mandatory fields, and threatens consequences for non-compliance.</p>
+    <p>Six months later, the data is still bad.</p>
+    <p>The problem was never adoption. <strong>The problem is that the CRM was built to extract value from salespeople, not to give value back to them.</strong></p>
+
+    <blockquote>
+      "A CRM that creates work without returning value will always be ignored. That's not a character flaw — it's a rational response."
+    </blockquote>
+
+    <h2 id="value-exchange">The Broken Value Exchange</h2>
+    <p>Every tool a salesperson uses survives or dies on a simple equation: does using this thing make my job easier, or harder? Email clients survive because they're the medium itself. Dialers survive because they eliminate friction. Slack survives because it replaces slower communication.</p>
+    <p>Most CRMs fail this test for the average rep. Logging a call takes longer than making the next one. Updating a deal stage requires navigating three screens. Adding a contact means filling in eight required fields before you can save. None of these actions make the next sale more likely — they just create data that someone else will use in a report the rep will never see.</p>
+    <p>The value exchange is broken. The rep does the work. Management gets the insight. The rep gets nothing except compliance reminders.</p>
+
+    <div class="callout">
+      <div class="callout-label">The core question</div>
+      <p>Before adding any field, workflow, or requirement to your CRM, ask: <strong>who benefits from this data, and does the person entering it get anything in return?</strong> If the answer is "only management benefits," expect the field to be empty within 90 days.</p>
+    </div>
+
+    <h2 id="what-reps-actually-need">What Sales Reps Actually Need From a CRM</h2>
+    <p>When you ask salespeople what they need — not what they should need, but what would actually make their day better — the list is short and consistent:</p>
+    <ul>
+      <li><strong>Context before a call.</strong> Who is this person, when did we last talk, what did we discuss, what did they say they cared about.</li>
+      <li><strong>Reminders that are relevant.</strong> Not "update your pipeline" — "this deal has been in proposal stage for 14 days with no activity."</li>
+      <li><strong>Less manual entry.</strong> If the call happened, log it automatically. If the email was sent, capture it. Don't ask them to narrate things that already happened.</li>
+      <li><strong>A view of their own performance.</strong> Not a management dashboard — a personal view that helps them understand what's working in their own pipeline.</li>
+    </ul>
+    <p>Most CRM implementations deliver none of these things. They deliver fields, stages, and mandatory inputs designed entirely around reporting needs.</p>
+
+    <p><strong>The field proliferation problem.</strong> Every stakeholder who touches a CRM implementation wants their data. Marketing wants lead source. Finance wants contract value broken down by product line. Customer success wants implementation date. Legal wants contract type. Each request is individually reasonable. Collectively, they produce a contact record with <span class="stat-inline">40+ fields</span> that a rep is expected to maintain across a portfolio of active deals.</p>
+    <p>Nobody maintains 40 fields. They maintain the ones that are required to save the record, and they fill in the rest with whatever gets the red asterisk to go away.</p>
+
+    <h2 id="the-fix">How to Reverse the Value Exchange</h2>
+    <p>Fixing a broken CRM isn't a training problem or a data quality project. It's a product design problem. You're building an internal tool, and internal tools need to be designed with the same user-centricity as external ones.</p>
+    <p>The framework I use starts with one question: <strong>what would make a rep open this record voluntarily, without being asked?</strong> If you can't answer that, you don't have a CRM — you have a compliance system with a database attached.</p>
+
+    <div class="callout">
+      <div class="callout-label">The redesign sequence</div>
+      <p><strong>1. Audit what's actually used.</strong> Pull field completion rates. Any field below 60% completion is either irrelevant or too burdensome — kill it or automate it.<br><br>
+      <strong>2. Automate the logging.</strong> Call logging, email capture, meeting notes — if your stack can capture it automatically, it should. Every manual entry you eliminate is trust restored.<br><br>
+      <strong>3. Build rep-facing views first.</strong> A rep's pipeline view, their activity summary, their deal velocity — these exist to help them sell. Build these before you build the management dashboard.<br><br>
+      <strong>4. Add fields in exchange for value.</strong> If you need a new field, pair it with something that benefits the rep. Add "decision maker identified?" and surface a sequence trigger when they mark yes.</p>
+    </div>
+
+    <h2 id="automation">Where Automation Changes Everything</h2>
+    <p>The biggest shift in CRM usability in the last three years is the quality of native integrations and automation tooling. What used to require a developer — automatic activity logging, deal stage triggers, enrichment on contact creation — can now be configured in an afternoon with n8n, Zapier, or native HubSpot workflows.</p>
+    <p>In my own setup across multiple brands, I've eliminated the manual logging of calls, emails, and meetings almost entirely. When a rep books a meeting via Calendly, the contact is created or updated in HubSpot automatically. When a deal moves to proposal, a task is created and the rep gets a Slack notification with context. When a contact hasn't been touched in 21 days, the assigned rep gets a reminder with the last activity summary.</p>
+    <p>None of this required the reps to do anything differently. The system now works <em>with</em> their existing behaviour rather than demanding new behaviour.</p>
+
+    <h2 id="data-quality">The Data Quality Payoff</h2>
+    <p>When you reduce manual burden and return value to the people entering data, something predictable happens: the data gets better. Not because you enforced it — because people are actually using the system.</p>
+    <p>A rep who opens their CRM to check context before a call will notice when something is wrong and fix it. A rep who sees their own activity metrics in a dashboard will care whether those metrics are accurate. A rep who gets a useful automation triggered by a deal stage update will start updating deal stages.</p>
+    <p>The compliance problem solves itself when the tool is worth using. That's the only sustainable version of CRM adoption.</p>
+
+    <blockquote>
+      "The best CRM audit you can run is watching a rep use it for 20 minutes without intervening. Everything they avoid telling you."
+    </blockquote>
+
+    <h2 id="before-you-rebuild">Before You Rebuild, Do This First</h2>
+    <p>If your CRM data is bad, resist the urge to start a data cleanup project. Clean data in a broken system will be dirty again within a quarter. Fix the system first.</p>
+    <ul>
+      <li>Run a field audit — completion rates for every field, last 90 days.</li>
+      <li>Interview three reps. Ask what they wish the CRM did, not what they think you want to hear.</li>
+      <li>Identify the top five manual tasks that could be automated. Build those automations before adding any new requirements.</li>
+      <li>Remove every field that isn't actively used in a decision or a workflow.</li>
+      <li>Build one rep-facing view that has nothing to do with management reporting.</li>
+    </ul>
+    <p>None of this is technically complex. It's mostly subtraction — removing what doesn't serve the people who have to use the system every day. That's harder than it sounds, because it requires stakeholders to give up data they think they need. But it's the only way to build a CRM that people actually use.</p>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="post-sidebar">
+    <div class="sidebar-block toc-desktop">
+      <div class="sidebar-label">In this article</div>
+      <ul class="toc-list">
+        <li><a href="#value-exchange">The Broken Value Exchange</a></li>
+        <li><a href="#what-reps-actually-need">What Reps Actually Need</a></li>
+        <li><a href="#the-fix">How to Fix It</a></li>
+        <li><a href="#automation">Where Automation Helps</a></li>
+        <li><a href="#data-quality">The Data Quality Payoff</a></li>
+        <li><a href="#before-you-rebuild">Before You Rebuild</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-label">Tags</div>
+      <div class="tag-cloud">
+        <span class="tag">CRM</span>
+        <span class="tag">Marketing Ops</span>
+        <span class="tag">Sales Ops</span>
+        <span class="tag">Automation</span>
+        <span class="tag">HubSpot</span>
+        <span class="tag">RevOps</span>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-label">Written by</div>
+      <div style="font-size:13px; color: var(--text); margin-bottom: 0.25rem;">Kishan Chauhan</div>
+      <div style="font-family: var(--mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;">Growth Marketer</div>
+      <a href="/#contact" class="get-in-touch">Get in touch <span class="arrow">→</span></a>
+    </div>
+  </aside>
+</div>
+
+<!-- POST FOOTER -->
+<div class="post-footer">
+  <div class="post-footer-left">
+    <div class="post-footer-label">More from Kishan</div>
+    <p class="post-footer-text">If this was useful, the rest of the site covers the systems behind the strategy — automation pipelines, CRM architecture, and multi-brand demand gen.</p>
+  </div>
+  <a href="/" class="btn-back">
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Portfolio
+  </a>
+</div>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer-overlay" id="mobileDrawerOverlay" aria-hidden="true"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="mobile-drawer-header">
+    <a href="/" class="mobile-drawer-logo">KC.</a>
+    <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+    </button>
+  </div>
+  <ul class="mobile-drawer-nav">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#stack">Stack</a></li>
+    <li><a href="/#certifications">Certs</a></li>
+    <li><a href="/#articles">Articles</a></li>
+  </ul>
+  <div class="mobile-drawer-cta">
+    <a href="/#contact" class="drawer-cta-primary">Let's Talk</a>
+  </div>
+</aside>
+<script>
+  // ── MOBILE DRAWER ──
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('mobileDrawer');
+  const drawerOverlay = document.getElementById('mobileDrawerOverlay');
+  const drawerClose = document.getElementById('mobileDrawerClose');
+
+  function openDrawer() {
+    drawer.classList.add('is-open');
+    drawerOverlay.classList.add('is-open');
+    hamburger.classList.add('is-open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    drawerOverlay.classList.remove('is-open');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger) hamburger.addEventListener('click', () => {
+    drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+  });
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.mobile-drawer-nav a, .mobile-drawer-cta a').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+
+  // ── THEME TOGGLE ──
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') body.classList.add('light-mode');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+    });
+  }
+
+  // Reading progress bar
+  const bar = document.getElementById('readProgress');
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop;
+    const total = doc.scrollHeight - doc.clientHeight;
+    bar.style.width = (scrolled / total * 100) + '%';
+  });
+
+  // Active TOC highlight
+  const headings = document.querySelectorAll('.post-content h2[id], .post-content h3[id]');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  headings.forEach(h => observer.observe(h));
+</script>
+
+</body>

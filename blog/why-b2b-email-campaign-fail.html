@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Most B2B Email Campaigns Fail Before They're Sent | Demand Generation Strategy</title>
+<meta name="description" content="Most B2B email campaigns fail before they're sent. Learn how segmentation, intent signals, and list strategy impact deliverability, engagement, and pipeline.">
+<meta name="keywords" content="B2B email marketing, demand generation, email segmentation, cold email strategy, marketing automation, email deliverability, lead nurturing, marketing ops">
+<meta name="author" content="Kishan Chauhan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://kishan.pro/blog/why-b2b-email-campaign-fail">
+<!-- Open Graph -->
+<meta property="og:title" content="Why Most B2B Email Campaigns Fail Before They're Sent">
+<meta property="og:description" content="The real problem isn't copy or timing — it's segmentation logic and intent misalignment.">
+<meta property="og:url" content="https://kishan.pro/blog/why-b2b-email-campaign-fail">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kishan Chauhan">
+<meta property="og:image" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776051/123795_h5ys8h.jpg">
+<meta property="og:image:secure_url" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776051/123795_h5ys8h.jpg">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Most B2B Email Campaigns Fail Before They're Sent">
+<meta name="twitter:description" content="Segmentation—not copy—is why most campaigns fail.">
+<meta name="twitter:image" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776051/123795_h5ys8h.jpg">
+<!-- Article Meta -->
+<meta property="article:author" content="Kishan Chauhan">
+<meta property="article:published_time" content="2024-01-01">
+<meta property="article:section" content="Demand Generation">
+<meta property="article:tag" content="B2B Email">
+<meta property="article:tag" content="Segmentation">
+<meta property="article:tag" content="Marketing Ops">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Most B2B Email Campaigns Fail Before They're Sent",
+  "description": "Most B2B email campaigns fail due to poor segmentation and incorrect intent mapping.",
+  "author": {
+    "@type": "Person",
+    "name": "Kishan Chauhan"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kishan Chauhan"
+  },
+  "datePublished": "2024-01-01",
+  "dateModified": "2024-01-01",
+  "mainEntityOfPage": "https://kishan.pro/blog/why-b2b-email-campaign-fail",
+  "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776051/123795_h5ys8h.jpg"
+}
+</script>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Lexend:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  h1, h2, h3, h4 { font-weight: 400; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0ede6;
+    --text-muted: rgba(240,237,230,0.45);
+    --text-mid: rgba(240,237,230,0.72);
+    --accent: #c8f55a;
+    --accent-dim: rgba(200,245,90,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Lexend', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 4rem);
+    max-width: 1100px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    background: rgba(10,10,10,0.45);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent) !important;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.25s ease;
+  }
+
+  /* ── HAMBURGER BUTTON ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .nav-hamburger:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 14px;
+    height: 1.5px;
+    background: var(--text-mid);
+    border-radius: 2px;
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), opacity 0.2s, width 0.28s cubic-bezier(0.4,0,0.2,1);
+    transform-origin: center;
+  }
+  .nav-hamburger:hover span { background: var(--accent); }
+  .nav-hamburger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.is-open span:nth-child(2) { opacity: 0; width: 0; }
+  .nav-hamburger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ── MOBILE DRAWER ── */
+  .mobile-drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  .mobile-drawer-overlay.is-open { display: block; opacity: 1; }
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 101;
+    width: min(280px, 82vw);
+    height: 100dvh;
+    background: var(--bg2);
+    border-left: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  .mobile-drawer.is-open { transform: translateX(0); }
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+  .mobile-drawer-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .mobile-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .mobile-drawer-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .mobile-drawer-close svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .mobile-drawer-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+  }
+  .mobile-drawer-nav li a {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 0.85rem 0.5rem;
+    border-bottom: 0.5px solid var(--border);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .mobile-drawer-nav li:last-child a { border-bottom: none; }
+  .mobile-drawer-nav li a:hover { color: var(--text); padding-left: 0.85rem; }
+  .mobile-drawer-cta {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .mobile-drawer-cta a {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+  }
+  .mobile-drawer-cta .drawer-cta-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1.5px solid var(--accent);
+    transition: opacity 0.2s;
+  }
+  .mobile-drawer-cta .drawer-cta-primary:hover { opacity: 0.85; }
+
+  .nav-cta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+  .nav-cta span { position: relative; z-index: 1; }
+  .nav-cta:hover { color: var(--bg) !important; }
+  .nav-cta:hover::before { left: 0; }
+
+  /* ── HERO ── */
+  .post-hero {
+    padding: 10rem 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
+    pointer-events: none;
+  }
+  .post-hero > *:not(.post-hero-grid) { position: relative; z-index: 1; }
+  .post-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .post-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hover);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+  }
+  .post-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .post-read-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .post-meta-sep {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--border-hover);
+    flex-shrink: 0;
+  }
+  .post-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .post-title em { font-style: italic; color: var(--accent); }
+  .post-excerpt {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 640px;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .post-author-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .post-author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--border-hover);
+    flex-shrink: 0;
+  }
+  .post-author-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .post-author-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .post-author-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 0.1rem;
+  }
+
+  /* ── DIVIDER ── */
+  .post-divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    border: none;
+    border-top: 0.5px solid var(--border);
+  }
+
+  /* ── ARTICLE BODY ── */
+  .post-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 4rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 6rem;
+    align-items: start;
+  }
+  .post-content { min-width: 0; }
+
+  .post-content h2 {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--text);
+    margin: 2.75rem 0 1rem;
+  }
+  .post-content h2:first-child { margin-top: 0; }
+  .post-content h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text);
+    margin: 2rem 0 0.75rem;
+    font-style: italic;
+  }
+  .post-content p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+  }
+  .post-content strong { color: var(--text); font-weight: 500; }
+  .post-content em { color: var(--accent); font-style: italic; }
+
+  .post-content ul, .post-content ol {
+    margin: 0 0 1.4rem 1.25rem;
+    color: var(--text-mid);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .post-content li { margin-bottom: 0.5rem; }
+  .post-content li::marker { color: var(--accent); }
+
+  .post-content blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 0.75rem 0 0.75rem 1.25rem;
+    margin: 2rem 0;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .callout {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-left: 2px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 4px 4px 0;
+    margin: 2rem 0;
+  }
+  .callout-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .callout p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .stat-inline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    background: var(--accent-dim);
+    border: 0.5px solid rgba(200,245,90,0.2);
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 0.1rem;
+    vertical-align: middle;
+  }
+
+  /* ── SIDEBAR ── */
+  .post-sidebar {
+    position: sticky;
+    top: 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .sidebar-block {
+    border: 0.5px solid var(--border);
+    padding: 1.25rem;
+    border-radius: 4px;
+  }
+  .sidebar-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+  }
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .toc-list a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.2s;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .toc-list a::before {
+    content: '—';
+    color: var(--border-hover);
+    flex-shrink: 0;
+    font-size: 10px;
+    margin-top: 0.1rem;
+  }
+  .toc-list a:hover { color: var(--text); }
+  .toc-list a.active { color: var(--accent); }
+  .toc-list a.active::before { color: var(--accent); }
+
+  /* ── MOBILE TOC (collapsible) ── */
+  .toc-mobile { display: none; }
+  .toc-mobile[open] .toc-mobile-summary::after { transform: rotate(225deg); }
+  .toc-mobile-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.95rem 1.1rem;
+    user-select: none;
+  }
+  .toc-mobile-summary::-webkit-details-marker { display: none; }
+  .toc-mobile-summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    transform: rotate(45deg);
+    margin-right: 4px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .toc-mobile-body {
+    padding: 0.25rem 1.1rem 1.1rem;
+    border-top: 0.5px solid rgba(200,245,90,0.18);
+  }
+  .toc-mobile .toc-list { gap: 0.65rem; padding-top: 0.85rem; }
+  .toc-mobile .toc-list a { font-size: 13px; }
+  body.light-mode .toc-mobile-body { border-top-color: rgba(26,92,42,0.18); }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 0.5px solid var(--border-hover);
+    background: var(--bg3);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .post-footer {
+    border-top: 0.5px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 4rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .post-footer-left { }
+  .post-footer-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .post-footer-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    max-width: 380px;
+    line-height: 1.65;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hover);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-back:hover { border-color: var(--text-muted); background: var(--bg2); }
+
+  /* ── PROGRESS BAR ── */
+  .read-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { width: calc(100% - 2rem); top: 0.75rem; padding: 0.65rem 1rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    /* overlay display controlled by JS via .is-open class */
+    .post-hero { padding: 8rem 1.5rem 1.25rem; }
+    .post-author-row { border-bottom: none; padding-bottom: 0; }
+    .post-divider { padding: 0 1.5rem; }
+    .post-body { padding: 1.25rem 1.5rem 4rem; grid-template-columns: 1fr; gap: 2rem; }
+    .post-sidebar { position: static; }
+    .post-sidebar .sidebar-block.toc-desktop { display: none; }
+    .toc-mobile {
+      display: block;
+      background: var(--accent-dim);
+      border: 0.5px solid rgba(200,245,90,0.22);
+      border-radius: 4px;
+      order: -1;
+    }
+    body.light-mode .toc-mobile { border-color: rgba(26,92,42,0.22); }
+    .post-footer { padding: 2.5rem 1.5rem 4rem; flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .post-hero { padding: 6rem 1.25rem 1rem; }
+    .post-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+    .post-excerpt { font-size: 15px; }
+    .post-divider { padding: 0 1.25rem; }
+    .post-body { padding: 1rem 1.25rem 3rem; }
+    .post-footer { padding: 2rem 1.25rem 3rem; }
+  }
+
+  body.light-mode {
+    --bg: #FFFFFF;
+    --bg2: #EEEEEE;
+    --bg3: #E3E3E3;
+    --border: rgba(0,0,0,0.10);
+    --border-hover: rgba(0,0,0,0.22);
+    --text: #111111;
+    --text-muted: rgba(17,17,17,0.48);
+    --text-mid: rgba(17,17,17,0.70);
+    --accent: #1A5C2A;
+    --accent-dim: rgba(26,92,42,0.09);
+  }
+  body.light-mode nav {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 0.5px solid rgba(0,0,0,0.10);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  }
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .theme-toggle svg {
+    width: 16px; height: 16px;
+    fill: currentColor;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .theme-toggle:hover svg { transform: rotate(20deg); }
+  .icon-moon { display: block; }
+  .icon-sun  { display: none; }
+  body.light-mode .icon-moon { display: none; }
+  body.light-mode .icon-sun  { display: block; }
+  body.light-mode .stat-inline {
+    background: var(--accent-dim);
+    border-color: rgba(26,92,42,0.25);
+  }
+  body.light-mode .tag {
+    background: #1A5C2A;
+    border-color: #1A5C2A;
+    color: #FFFFFF;
+  }
+  body.light-mode .read-progress { background: #2E8B45; }
+  body.light-mode .post-footer {
+    background: #FFFFFF;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    border-top-color: rgba(0,0,0,0.10);
+  }
+  body.light-mode .post-footer-label { color: rgba(17,17,17,0.42); }
+  body.light-mode .post-footer-text { color: rgba(17,17,17,0.65); }
+  body.light-mode .btn-back {
+    color: #FFFFFF;
+    background: #111111;
+    border-color: #111111;
+  }
+  body.light-mode .btn-back:hover {
+    background: #2a2a2a;
+    border-color: #2a2a2a;
+  }
+
+  .get-in-touch {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .get-in-touch .arrow {
+    display: inline-block;
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .get-in-touch:hover .arrow {
+    transform: translateX(4px);
+  }
+</style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">KC.</a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#stack">Stack</a></li>
+    <li><a href="/#certifications">Certs</a></li>
+    <li><a href="/#articles">Articles</a></li>
+  </ul>
+  <div class="nav-right">
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0-16a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zm9-9a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1zM4 12a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2h1zm14.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM18.364 18.364a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 0 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414z"/></svg>
+    </button>
+    <a href="/#contact" class="nav-cta"><span>Let's Talk</span></a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- POST HERO -->
+<div class="post-hero">
+<div class="post-hero-grid"></div>
+  <div class="post-meta-row">
+    <span class="post-cat">Demand Generation</span>
+    <span class="post-meta-sep"></span>
+    <span class="post-date">2024</span>
+    <span class="post-meta-sep"></span>
+    <span class="post-read-time">8 min read</span>
+  </div>
+
+  <h1 class="post-title">Why Most B2B Email Campaigns<br>Fail <em>Before</em> They're Sent</h1>
+
+  <p class="post-excerpt">
+    The problem isn't the copy or the send time. It's the segmentation logic — and the assumption that a cold list behaves like a warm one.
+  </p>
+
+  <div class="post-author-row">
+    <div class="post-author-avatar">
+      <img src="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776920/kishan_nxe9pq.jpg" alt="Kishan Chauhan">
+    </div>
+    <div>
+      <div class="post-author-name">Kishan Chauhan</div>
+      <div class="post-author-role">Growth Marketer & Marketing Ops</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="post-body">
+  <details class="toc-mobile">
+    <summary class="toc-mobile-summary">
+      <span>In this article</span>
+    </summary>
+    <div class="toc-mobile-body">
+      <ul class="toc-list">
+        <li><a href="#cold-vs-warm">Cold vs. Warm</a></li>
+        <li><a href="#segmentation-logic">Segmentation Logic</a></li>
+        <li><a href="#intent-signals">Intent Signals</a></li>
+        <li><a href="#the-fix">What Good Looks Like</a></li>
+        <li><a href="#deliverability">Deliverability Cost</a></li>
+        <li><a href="#before-you-write">Before You Write</a></li>
+      </ul>
+    </div>
+  </details>
+  <article class="post-content">
+
+    <p>Every quarter, marketing teams sit down to review email performance and arrive at the same diagnosis: the subject line was wrong, the send time was off, or the CTA wasn't compelling enough. So they A/B test subject lines. They experiment with Tuesday 10am versus Thursday 2pm. They rewrite the button copy from "Learn More" to "See How It Works."</p>
+    <p>And then the next campaign performs just as poorly.</p>
+    <p>The real failure happens <strong>before anyone writes a single word of copy</strong>. It happens in the list-building logic, in the segmentation assumptions, and in the fundamental misunderstanding of where a contact sits in relation to your brand.</p>
+
+    <blockquote>
+      "A cold list that gets warm email flows doesn't become engaged. It becomes unsubscribed."
+    </blockquote>
+
+    <h2 id="cold-vs-warm">Cold and Warm Are Not Points on a Spectrum</h2>
+    <p>Most B2B marketers treat list temperature as a sliding scale — cold leads just need a few more touches before they behave like warm ones. This is the foundational error.</p>
+    <p>Cold and warm contacts have fundamentally different psychological contexts. A warm contact — someone who attended a webinar, downloaded a resource, or engaged with your content — has a <strong>frame of reference</strong>. They know what you do. They've opted into a relationship, even a loose one.</p>
+    <p>A cold contact has no frame of reference. They received your email because someone decided they matched a firmographic profile. That's not a relationship — that's an intrusion with good targeting.</p>
+
+    <div class="callout">
+      <div class="callout-label">The core mistake</div>
+      <p>Sending a nurture sequence designed for warm prospects to cold contacts. The content assumes context that doesn't exist. The tone assumes trust that hasn't been earned. The CTA assumes intent that was never there.</p>
+    </div>
+
+    <h2 id="segmentation-logic">Where the Segmentation Logic Breaks Down</h2>
+    <p>The most common failure point I see is a single master list with no behavioural segmentation. Contacts get bucketed by firmographics — company size, industry, job title — and receive identical sequences regardless of how they entered the database.</p>
+    <p>This produces three predictable outcomes:</p>
+    <ul>
+      <li><strong>Warm contacts get under-nurtured.</strong> They're ready to move forward, but they receive the same awareness-stage content as someone who's never heard of you.</li>
+      <li><strong>Cold contacts get over-asked.</strong> They receive product-heavy emails before they have any reason to care.</li>
+      <li><strong>Your sender reputation degrades.</strong> Low engagement rates and rising unsubscribes signal to email providers that your content isn't wanted — which reduces deliverability across your entire list.</li>
+    </ul>
+
+    <p><strong>The firmographic trap.</strong> Firmographic segmentation is useful for targeting, not for sequencing. Knowing that a contact is a <span class="stat-inline">VP of Marketing</span> at a <span class="stat-inline">200-person SaaS company</span> tells you they might be relevant. It tells you nothing about where they are in their buying journey, what problem they're actively trying to solve, or whether they're even in-market right now.</p>
+    <p>Sequencing logic needs to be built on <strong>behavioural signals</strong>: what they've clicked, what they've downloaded, how recently they engaged, and what they did after engaging. These signals tell you the actual story.</p>
+
+    <h2 id="intent-signals">Reading Intent Signals Correctly</h2>
+    <p>Not all engagement is created equal. A contact who opens three emails in a row but never clicks anything is not the same as a contact who clicks once and immediately visits your pricing page. Open rates, particularly post-iOS 15, are unreliable as a primary signal. Clicks, page visits, form submissions, and repeat visits tell a more honest story.</p>
+
+    <div class="callout">
+      <div class="callout-label">Signal hierarchy</div>
+      <p><strong>High intent:</strong> Pricing page visit, demo request, case study download, repeated site visits within 7 days.<br><br>
+      <strong>Medium intent:</strong> Blog engagement, webinar attendance, resource download, email click-through.<br><br>
+      <strong>Low intent:</strong> Email open, social follow, initial form fill with no subsequent action.</p>
+    </div>
+
+    <p>Campaigns built around high-intent signals perform. Campaigns that treat a single email open as equivalent to a demo request — and sequence accordingly — burn contacts and damage deliverability.</p>
+
+    <h2 id="the-fix">What a Properly Segmented Campaign Actually Looks Like</h2>
+    <p>The fix isn't complicated in principle, but it requires discipline in execution. Before a single email is written, you need to answer three questions clearly:</p>
+    <ol>
+      <li><strong>What's the behavioural entry condition for this sequence?</strong> Not "they're in our CRM" — what specific action or status qualifies someone for this flow?</li>
+      <li><strong>What does this contact already know about us?</strong> Have they been touched before? What content have they consumed? What's their engagement history?</li>
+      <li><strong>What's the one outcome we want from this sequence?</strong> Not a list of goals — one. A meeting booked, a trial started, a resource downloaded. Sequences with multiple conversion goals convert at none of them.</li>
+    </ol>
+
+    <p>Once those questions are answered, the content writes itself. A cold contact who matches your ICP gets a short, low-ask sequence focused on establishing why you're relevant to their specific situation. A warm contact who visited your pricing page twice gets a direct, conversion-oriented sequence with social proof and a clear next step.</p>
+
+    <h2 id="deliverability">The Deliverability Consequence No One Talks About</h2>
+    <p>Poor segmentation has a compounding cost that most teams don't account for: it degrades your sending infrastructure over time.</p>
+    <p>Email providers use engagement signals — opens, clicks, replies, and crucially, the absence of unsubscribes and spam reports — to determine whether to deliver your email to the inbox or the promotions tab or junk folder. A poorly segmented campaign that generates <span class="stat-inline">high unsubscribes</span> and <span class="stat-inline">low clicks</span> doesn't just underperform — it damages the deliverability of every future email you send from that domain.</p>
+    <p>This is why I've seen teams run what looked like successful campaigns by open rate, only to find six months later that their deliverability had quietly collapsed. The opens were ghost opens. The real engagement was terrible. And the domain was quietly being flagged as low-quality.</p>
+
+    <blockquote>
+      "The cost of bad segmentation isn't one bad campaign. It's the gradual erosion of your ability to reach anyone."
+    </blockquote>
+
+    <h2 id="before-you-write">What to Do Before You Write the Next Campaign</h2>
+    <p>Before the next brief gets written, run through this checklist:</p>
+    <ul>
+      <li>Is the entry condition for this sequence based on a behavioural signal or just a list membership?</li>
+      <li>Do all contacts in this segment share a meaningful context — not just firmographic attributes?</li>
+      <li>Is there a clear suppression logic for contacts who've already converted or disengaged?</li>
+      <li>Is the first email in the sequence appropriate for someone who may have zero prior context of your brand?</li>
+      <li>Is there a single, unambiguous conversion goal for this sequence?</li>
+    </ul>
+    <p>If any of these answers are "not sure" or "kind of" — stop. Fix the architecture before the copy. A brilliant email sent to the wrong segment at the wrong stage is still a campaign that fails before it's sent.</p>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="post-sidebar">
+    <div class="sidebar-block toc-desktop">
+      <div class="sidebar-label">In this article</div>
+      <ul class="toc-list">
+        <li><a href="#cold-vs-warm">Cold vs. Warm</a></li>
+        <li><a href="#segmentation-logic">Segmentation Logic</a></li>
+        <li><a href="#intent-signals">Intent Signals</a></li>
+        <li><a href="#the-fix">What Good Looks Like</a></li>
+        <li><a href="#deliverability">Deliverability Cost</a></li>
+        <li><a href="#before-you-write">Before You Write</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-label">Tags</div>
+      <div class="tag-cloud">
+        <span class="tag">Demand Gen</span>
+        <span class="tag">Email</span>
+        <span class="tag">Segmentation</span>
+        <span class="tag">B2B</span>
+        <span class="tag">Deliverability</span>
+        <span class="tag">Marketing Ops</span>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-label">Written by</div>
+      <div style="font-size:13px; color: var(--text); margin-bottom: 0.25rem;">Kishan Chauhan</div>
+      <div style="font-family: var(--mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;">Growth Marketer</div>
+      <a href="/#contact" class="get-in-touch">Get in touch <span class="arrow">→</span></a>
+    </div>
+  </aside>
+</div>
+
+<!-- POST FOOTER -->
+<div class="post-footer">
+  <div class="post-footer-left">
+    <div class="post-footer-label">More from Kishan</div>
+    <p class="post-footer-text">If this was useful, the rest of the site covers the systems behind the strategy — automation pipelines, CRM architecture, and multi-brand demand gen.</p>
+  </div>
+  <a href="/" class="btn-back">
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Portfolio
+  </a>
+</div>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer-overlay" id="mobileDrawerOverlay" aria-hidden="true"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="mobile-drawer-header">
+    <a href="/" class="mobile-drawer-logo">KC.</a>
+    <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+    </button>
+  </div>
+  <ul class="mobile-drawer-nav">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#stack">Stack</a></li>
+    <li><a href="/#certifications">Certs</a></li>
+    <li><a href="/#articles">Articles</a></li>
+  </ul>
+  <div class="mobile-drawer-cta">
+    <a href="/#contact" class="drawer-cta-primary">Let's Talk</a>
+  </div>
+</aside>
+<script>
+  // ── MOBILE DRAWER ──
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('mobileDrawer');
+  const drawerOverlay = document.getElementById('mobileDrawerOverlay');
+  const drawerClose = document.getElementById('mobileDrawerClose');
+
+  function openDrawer() {
+    drawer.classList.add('is-open');
+    drawerOverlay.classList.add('is-open');
+    hamburger.classList.add('is-open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    drawerOverlay.classList.remove('is-open');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger) hamburger.addEventListener('click', () => {
+    drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+  });
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.mobile-drawer-nav a, .mobile-drawer-cta a').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+
+  // ── THEME TOGGLE ──
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') body.classList.add('light-mode');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+    });
+  }
+
+  // Reading progress bar
+  const bar = document.getElementById('readProgress');
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop;
+    const total = doc.scrollHeight - doc.clientHeight;
+    bar.style.width = (scrolled / total * 100) + '%';
+  });
+
+  // Active TOC highlight
+  const headings = document.querySelectorAll('.post-content h2[id], .post-content h3[id]');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  headings.forEach(h => observer.observe(h));
+</script>
+
+</body>
+</html>
