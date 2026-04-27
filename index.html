@@ -1886,6 +1886,18 @@
   .rec-btn-primary:hover { color: var(--accent); }
   .rec-btn-primary:hover::before { left: 0; }
 
+  /* ── LINKEDIN CONNECT BUTTON ── */
+  #recContactBtn {
+    background: #0A66C2;
+    border-color: #0A66C2;
+    color: #ffffff;
+  }
+  #recContactBtn::before { background: #000000; }
+  #recContactBtn:hover { color: #0A66C2; font-weight: 700; }
+  #recContactBtn:hover::before { left: 0; }
+
+  body.light-mode #recContactBtn::before { background: #ffffff; }
+
   /* CTAs moved below rec-sub */
   .rec-ctas--hero {
     display: flex;
@@ -17204,8 +17216,8 @@
       <a href="/kishan-chauhan-resume.pdf" class="rec-btn-secondary" download>
         ↓ Save Resume
       </a>
-      <a href="#contact" class="rec-btn-primary" id="recContactBtn">
-        <span>Say Hi →</span>
+      <a href="https://www.linkedin.com/in/kishnn/" target="_blank" rel="noopener noreferrer" class="rec-btn-primary" id="recContactBtn">
+        <span>Connect on LinkedIn</span>
       </a>
     </div>
 
@@ -18234,10 +18246,8 @@
 
   if (backBtn) backBtn.addEventListener('click', closeOverlay);
 
-  if (contactBtn) contactBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+  if (contactBtn) contactBtn.addEventListener('click', () => {
     closeOverlay();
-    setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 350);
   });
 
   document.addEventListener('keydown', (e) => {
