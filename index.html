@@ -14,6 +14,21 @@
 <meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://kishan.pro">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Kishan Chauhan",
+    "url": "https://kishan.pro",
+    "jobTitle": "Growth Marketer",
+    "description": "Growth marketer and marketing ops builder specialising in CRM architecture, automation pipelines, and B2B demand generation.",
+    "knowsAbout": ["Marketing Operations", "CRM Strategy", "Marketing Automation", "Demand Generation", "HubSpot", "RevOps", "n8n"],
+    "sameAs": ["https://www.linkedin.com/in/kishnn/"]
+  }
+}
+</script>
 
 <!-- Open Graph -->
 <meta property="og:title" content="Kishan Chauhan | Performance Marketing Systems">
@@ -299,10 +314,10 @@
     transform: rotate(20deg);
   }
   /* icon visibility */
-  .icon-moon { display: block; }
-  .icon-sun  { display: none; }
-  body.light-mode .icon-moon { display: none; }
-  body.light-mode .icon-sun  { display: block; }
+  .icon-moon { display: none; }
+  .icon-sun  { display: block; }
+  body.light-mode .icon-sun  { display: none; }
+  body.light-mode .icon-moon { display: block; }
   /* ── HAMBURGER BUTTON ── */
   .nav-hamburger {
     display: none;
@@ -498,28 +513,30 @@
     z-index: 1;
   }
   .hero-inner {
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr 42%;
+    align-items: center;
+    gap: 3rem;
     position: relative;
     width: 100%;
   }
   .hero-left {
     display: flex;
     flex-direction: column;
-    max-width: 680px;
+    min-width: 0;
   }
   .hero-right {
-    position: absolute;
-    right: 1.5rem;
-    top: 50%;
-    transform: translateY(-50%);
+    position: relative;
     pointer-events: none;
-    width: 45%;
-    max-width: 560px;
     opacity: 0.92;
+    min-width: 0;
+    overflow: hidden;
   }
   .hero-illustration {
+    display: block;
     width: 100%;
     height: auto;
+    max-width: 100%;
     filter: drop-shadow(0 0 40px rgba(200,245,90,0.08));
   }
   body.light-mode .hero-illustration {
@@ -578,7 +595,6 @@
     line-height: 1.08;
     letter-spacing: -0.02em;
     color: var(--text);
-    max-width: 900px;
     margin-bottom: 1.1rem;
   }
   .hero-headline em {
@@ -594,7 +610,6 @@
   .hero-sub {
     font-size: 16px;
     color: var(--text-mid);
-    max-width: 900px;
     line-height: 1.7;
     margin-bottom: 1.75rem;
     font-weight: 400;
@@ -1269,7 +1284,29 @@
     background: var(--bg2);
     border-top: 0.5px solid var(--border);
     border-bottom: 0.5px solid var(--border);
+    padding-bottom: 2.5rem;
   }
+  .articles-more {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  .articles-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .articles-more-link:hover { gap: 0.85rem; }
+  .articles-more-link svg { transition: transform 0.2s; flex-shrink: 0; }
+  .articles-more-link:hover svg { transform: translateX(3px); }
+
   .articles-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1885,18 +1922,6 @@
   .rec-btn-primary span { position: relative; z-index: 1; }
   .rec-btn-primary:hover { color: var(--accent); }
   .rec-btn-primary:hover::before { left: 0; }
-
-  /* ── LINKEDIN CONNECT BUTTON ── */
-  #recContactBtn {
-    background: #0A66C2;
-    border-color: #0A66C2;
-    color: #ffffff;
-  }
-  #recContactBtn::before { background: #000000; }
-  #recContactBtn:hover { color: #0A66C2; font-weight: 700; }
-  #recContactBtn:hover::before { left: 0; }
-
-  body.light-mode #recContactBtn::before { background: #ffffff; }
 
   /* CTAs moved below rec-sub */
   .rec-ctas--hero {
@@ -17106,25 +17131,13 @@
     <p class="section-desc">Practical takes on demand gen, marketing ops, and building systems that actually work.</p>
   </div>
 
-  <div class="articles-grid">
-     <a href="/blog/why-b2b-email-campaign-fail.html" class="article-card" style="text-decoration:none; display:block; cursor:pointer;">
-      <div class="article-cat">Demand Generation</div>
-      <h3 class="article-title">Why Most B2B Email Campaigns Fail Before They're Sent</h3>
-      <p class="article-excerpt">The problem isn't the copy or the send time. It's the segmentation logic — and the assumption that a cold list behaves like a warm one.</p>
-      <span class="article-coming" style="background: var(--accent-dim); border-color: rgba(200,245,90,0.2); color: var(--accent);">Read →</span>
+  <div id="articles-grid" class="articles-grid"></div>
+  <div class="articles-more">
+    <a href="/blog" class="articles-more-link">
+      Read more articles
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
-    <a href="/blog/crm-nobody-updates.html" class="article-card" style="text-decoration:none; display:block; cursor:pointer;">
-      <div class="article-cat">Marketing Ops</div>
-      <h3 class="article-title">The CRM Nobody Updates (And How to Fix It)</h3>
-      <p class="article-excerpt">Sales teams don't ignore CRMs because they're lazy. They ignore them because the CRM creates work without returning value. Here's how to reverse that.</p>
-      <span class="article-coming" style="background: var(--accent-dim); border-color: rgba(200,245,90,0.2); color: var(--accent);">Read →</span>
-    </a>
-     <a href="/blog/n8n-lead-enrichment-workflow.html" class="article-card" style="text-decoration:none; display:block; cursor:pointer;">
-      <div class="article-cat">Automation</div>
-      <h3 class="article-title">Building Your First n8n Workflow for Lead Enrichment</h3>
-      <p class="article-excerpt">A walkthrough of a real automation I built: form submission → Clay enrichment → CRM entry → Slack notification in under 15 minutes.</p>
-      <span class="article-coming" style="background: var(--accent-dim); border-color: rgba(200,245,90,0.2); color: var(--accent);">Read →</span>
-    </a>
+  </div>
 </section>
 
 <!-- CONTACT -->
@@ -17216,7 +17229,7 @@
       <a href="/kishan-chauhan-resume.pdf" class="rec-btn-secondary" download>
         ↓ Save Resume
       </a>
-      <a href="https://www.linkedin.com/in/kishnn/" target="_blank" rel="noopener noreferrer" class="rec-btn-primary" id="recContactBtn">
+      <a href="#contact" class="rec-btn-primary" id="recContactBtn">
         <span>Connect on LinkedIn</span>
       </a>
     </div>
@@ -18202,18 +18215,54 @@
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
   });
 
+  // ── ARTICLES DATA — update when adding a new post (keep in sync with posts.json) ──
+  // Newest post first — top 3 render left-to-right in the articles section.
+  const POSTS_DATA = [
+    {
+      slug:     "crm-nobody-updates",
+      title:    "The CRM Nobody Updates (And How to Fix It)",
+      category: "Marketing Ops",
+      date:     "2024-03-01",
+      excerpt:  "Sales teams don't ignore CRMs because they're lazy — they ignore them because the CRM creates work without returning value. Here's how to reverse that."
+    },
+    {
+      slug:     "n8n-lead-enrichment-workflow",
+      title:    "Building Your First n8n Workflow for Lead Enrichment",
+      category: "Automation",
+      date:     "2024-02-01",
+      excerpt:  "Form submission → Clay enrichment → CRM entry → Slack notification. A real automation walkthrough that goes live in under 15 minutes."
+    },
+    {
+      slug:     "why-b2b-email-campaign-fail",
+      title:    "Why Most B2B Email Campaigns Fail Before They're Sent",
+      category: "Demand Generation",
+      date:     "2024-01-01",
+      excerpt:  "The problem isn't copy or timing. It's segmentation logic and intent misalignment — issues baked in before anyone hits send."
+    }
+  ];
+
+  (function renderArticles() {
+    const posts = [...POSTS_DATA].sort((a, b) => new Date(b.date) - new Date(a.date));
+    const latest = posts.slice(0, 3);
+    const grid = document.getElementById('articles-grid');
+    if (!grid) return;
+    grid.innerHTML = latest.map(post => `
+      <a href="/blog/${post.slug}.html" class="article-card" style="text-decoration:none; display:block; cursor:pointer;">
+        <div class="article-cat">${post.category}</div>
+        <h3 class="article-title">${post.title}</h3>
+        <p class="article-excerpt">${post.excerpt}</p>
+        <span class="article-coming" style="background: var(--accent-dim); border-color: rgba(200,245,90,0.2); color: var(--accent);">Read →</span>
+      </a>`).join('');
+  })();
+
   // ── THEME TOGGLE ──
   const themeToggle = document.getElementById('themeToggle');
   const body = document.body;
 
-  // Dark is default — only switch to light if explicitly saved
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') body.classList.add('light-mode');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       body.classList.toggle('light-mode');
-      localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
     });
   }
 
@@ -18246,8 +18295,10 @@
 
   if (backBtn) backBtn.addEventListener('click', closeOverlay);
 
-  if (contactBtn) contactBtn.addEventListener('click', () => {
+  if (contactBtn) contactBtn.addEventListener('click', (e) => {
+    e.preventDefault();
     closeOverlay();
+    setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 350);
   });
 
   document.addEventListener('keydown', (e) => {
