@@ -10,6 +10,12 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="canonical" href="https://kishan.pro/blog/n8n-lead-enrichment-workflow">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Kishan" />
+<link rel="manifest" href="/site.webmanifest" />
 <!-- Open Graph -->
 <meta property="og:title" content="Building Your First n8n Workflow for Lead Enrichment">
 <meta property="og:description" content="Form submission → Clay enrichment → CRM entry → Slack notification. A real automation walkthrough in under 15 minutes.">
@@ -42,14 +48,16 @@
   "description": "A step-by-step walkthrough of a real n8n automation: form submission to Clay enrichment to CRM entry to Slack notification.",
   "author": {
     "@type": "Person",
-    "name": "Kishan Chauhan"
+    "name": "Kishan Chauhan",
+    "url": "https://kishan.pro"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "Kishan Chauhan"
+    "@type": "Person",
+    "name": "Kishan Chauhan",
+    "url": "https://kishan.pro"
   },
-  "datePublished": "2024-01-01",
-  "dateModified": "2024-01-01",
+  "datePublished": "2024-02-01",
+  "dateModified": "2024-02-01",
   "mainEntityOfPage": "https://kishan.pro/blog/n8n-lead-enrichment-workflow",
   "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs"
 }
@@ -770,10 +778,10 @@
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .theme-toggle:hover svg { transform: rotate(20deg); }
-  .icon-moon { display: block; }
-  .icon-sun  { display: none; }
-  body.light-mode .icon-moon { display: none; }
-  body.light-mode .icon-sun  { display: block; }
+  .icon-moon { display: none; }
+  .icon-sun  { display: block; }
+  body.light-mode .icon-sun  { display: none; }
+  body.light-mode .icon-moon { display: block; }
   body.light-mode .stat-inline {
     background: var(--accent-dim);
     border-color: rgba(26,92,42,0.25);
@@ -836,7 +844,7 @@
     <li><a href="/#work">Work</a></li>
     <li><a href="/#stack">Stack</a></li>
     <li><a href="/#certifications">Certs</a></li>
-    <li><a href="/#articles">Articles</a></li>
+    <li><a href="/#articles" class="active">Articles</a></li>
   </ul>
   <div class="nav-right">
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
@@ -1027,9 +1035,9 @@
     <div class="post-footer-label">More from Kishan</div>
     <p class="post-footer-text">If this was useful, the rest of the site covers the systems behind the strategy — automation pipelines, CRM architecture, and multi-brand demand gen.</p>
   </div>
-  <a href="/" class="btn-back">
+  <a href="/blog" class="btn-back">
     <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    Back to Portfolio
+    Back to Articles
   </a>
 </div>
 
@@ -1047,7 +1055,7 @@
     <li><a href="/#work">Work</a></li>
     <li><a href="/#stack">Stack</a></li>
     <li><a href="/#certifications">Certs</a></li>
-    <li><a href="/#articles">Articles</a></li>
+    <li><a href="/#articles" class="active">Articles</a></li>
   </ul>
   <div class="mobile-drawer-cta">
     <a href="/#contact" class="drawer-cta-primary">Let's Talk</a>
@@ -1097,12 +1105,9 @@
   // ── THEME TOGGLE ──
   const themeToggle = document.getElementById('themeToggle');
   const body = document.body;
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') body.classList.add('light-mode');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       body.classList.toggle('light-mode');
-      localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
     });
   }
 
