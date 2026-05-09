@@ -18215,44 +18215,30 @@
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
   });
 
-  // ── ARTICLES DATA — update when adding a new post (keep in sync with posts.json) ──
-  // Newest post first — top 3 render left-to-right in the articles section.
-  const POSTS_DATA = [
-    {
-      slug:     "crm-nobody-updates",
-      title:    "The CRM Nobody Updates (And How to Fix It)",
-      category: "Marketing Ops",
-      date:     "2024-03-01",
-      excerpt:  "Sales teams don't ignore CRMs because they're lazy — they ignore them because the CRM creates work without returning value. Here's how to reverse that."
-    },
-    {
-      slug:     "n8n-lead-enrichment-workflow",
-      title:    "Building Your First n8n Workflow for Lead Enrichment",
-      category: "Automation",
-      date:     "2024-02-01",
-      excerpt:  "Form submission → Clay enrichment → CRM entry → Slack notification. A real automation walkthrough that goes live in under 15 minutes."
-    },
-    {
-      slug:     "why-b2b-email-campaign-fail",
-      title:    "Why Most B2B Email Campaigns Fail Before They're Sent",
-      category: "Demand Generation",
-      date:     "2024-01-01",
-      excerpt:  "The problem isn't copy or timing. It's segmentation logic and intent misalignment — issues baked in before anyone hits send."
-    }
-  ];
+  // ── ARTICLES — loaded from /posts.json ──
+  (async function loadArticles() {
+    try {
+      const res = await fetch('/posts.json');
+      if (!res.ok) return;
+      const posts = await res.json();
 
-  (function renderArticles() {
-    const posts = [...POSTS_DATA].sort((a, b) => new Date(b.date) - new Date(a.date));
-    const latest = posts.slice(0, 3);
-    const grid = document.getElementById('articles-grid');
-    if (!grid) return;
-    grid.innerHTML = latest.map(post => `
-      <a href="/blog/${post.slug}.html" class="article-card" style="text-decoration:none; display:block; cursor:pointer;">
-        <div class="article-cat">${post.category}</div>
-        <h3 class="article-title">${post.title}</h3>
-        <p class="article-excerpt">${post.excerpt}</p>
-        <span class="article-coming" style="background: var(--accent-dim); border-color: rgba(200,245,90,0.2); color: var(--accent);">Read →</span>
-      </a>`).join('');
+      // Sort newest first, render top 3 left-to-right
+      posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+      const latest = posts.slice(0, 3);
+
+      const grid = document.getElementById('articles-grid');
+      if (!grid) return;
+
+      grid.innerHTML = latest.map(post => `
+        <a href="/blog/${post.slug}.html" class="article-card" style="text-decoration:none; display:block; cursor:pointer;">
+          <div class="article-cat">${post.category}</div>
+          <h3 class="article-title">${post.title}</h3>
+          <p class="article-excerpt">${post.excerpt}</p>
+          <span class="article-coming" style="background: var(--accent-dim); border-color: rgba(200,245,90,0.2); color: var(--accent);">Read →</span>
+        </a>`).join('');
+    } catch (e) {
+      console.error('Articles load error:', e);
+    }
   })();
 
   // ── THEME TOGGLE ──
