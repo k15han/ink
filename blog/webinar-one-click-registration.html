@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Click Webinar Registration with Mautic, n8n & GoToWebinar | Marketing Automation</title>
+<meta name="description" content="Stop losing webinar signups to a registration form. Build a one-click automation using Mautic, n8n, and GoToWebinar that takes conversions from 40% to 95%.">
+<meta name="keywords" content="webinar automation, one-click registration, Mautic automation, n8n GoToWebinar, webinar registration n8n, marketing automation, GoToWebinar API, Mautic n8n integration, webinar conversion rate">
+<meta name="author" content="Kishan Chauhan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://kishan.pro/blog/webinar-one-click-registration">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Kishan" />
+<link rel="manifest" href="/site.webmanifest" />
+<!-- Open Graph -->
+<meta property="og:title" content="Stop Losing Webinar Registrations to a Form: One-Click Signup with Mautic + n8n">
+<meta property="og:description" content="Build a one-click webinar registration flow using Mautic, n8n, and GoToWebinar. No forms. No friction. 95% conversion on email clicks.">
+<meta property="og:url" content="https://kishan.pro/blog/webinar-one-click-registration">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kishan Chauhan">
+<meta property="og:image" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs">
+<meta property="og:image:secure_url" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One-Click Webinar Registration with Mautic, n8n & GoToWebinar">
+<meta name="twitter:description" content="Build a one-click webinar registration flow. No forms. Conversions go from 40% to 95%.">
+<meta name="twitter:image" content="https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs">
+<!-- Article Meta -->
+<meta property="article:author" content="Kishan Chauhan">
+<meta property="article:published_time" content="2024-04-01">
+<meta property="article:section" content="Automation">
+<meta property="article:tag" content="n8n">
+<meta property="article:tag" content="Mautic">
+<meta property="article:tag" content="GoToWebinar">
+<meta property="article:tag" content="Webinar Automation">
+<meta property="article:tag" content="Marketing Automation">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Stop Losing Webinar Registrations to a Form: How One Click Can Do It All",
+  "description": "A step-by-step guide to building one-click webinar registration using Mautic, n8n, and the GoToWebinar API. Eliminate friction, increase registrations.",
+  "author": {
+    "@type": "Person",
+    "name": "Kishan Chauhan",
+    "url": "https://kishan.pro"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Kishan Chauhan",
+    "url": "https://kishan.pro"
+  },
+  "datePublished": "2024-04-01",
+  "dateModified": "2024-04-01",
+  "mainEntityOfPage": "https://kishan.pro/blog/webinar-one-click-registration",
+  "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs"
+}
+</script>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Lexend:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  h1, h2, h3, h4 { font-weight: 400; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0ede6;
+    --text-muted: rgba(240,237,230,0.45);
+    --text-mid: rgba(240,237,230,0.72);
+    --accent: #c8f55a;
+    --accent-dim: rgba(200,245,90,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Lexend', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 4rem);
+    max-width: 1100px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    background: rgba(10,10,10,0.45);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--accent); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent) !important;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.25s ease;
+  }
+
+  /* ── HAMBURGER BUTTON ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .nav-hamburger:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 14px;
+    height: 1.5px;
+    background: var(--text-mid);
+    border-radius: 2px;
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), opacity 0.2s, width 0.28s cubic-bezier(0.4,0,0.2,1);
+    transform-origin: center;
+  }
+  .nav-hamburger:hover span { background: var(--accent); }
+  .nav-hamburger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.is-open span:nth-child(2) { opacity: 0; width: 0; }
+  .nav-hamburger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ── MOBILE DRAWER ── */
+  .mobile-drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  .mobile-drawer-overlay.is-open { display: block; opacity: 1; }
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 101;
+    width: min(280px, 82vw);
+    height: 100dvh;
+    background: var(--bg2);
+    border-left: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  .mobile-drawer.is-open { transform: translateX(0); }
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+  .mobile-drawer-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .mobile-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .mobile-drawer-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .mobile-drawer-close svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .mobile-drawer-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+  }
+  .mobile-drawer-nav li a {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 0.85rem 0.5rem;
+    border-bottom: 0.5px solid var(--border);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .mobile-drawer-nav li:last-child a { border-bottom: none; }
+  .mobile-drawer-nav li a:hover { color: var(--text); padding-left: 0.85rem; }
+  .mobile-drawer-cta {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .mobile-drawer-cta a {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+  }
+  .mobile-drawer-cta .drawer-cta-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1.5px solid var(--accent);
+    transition: opacity 0.2s;
+  }
+  .mobile-drawer-cta .drawer-cta-primary:hover { opacity: 0.85; }
+
+  .nav-cta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+  .nav-cta span { position: relative; z-index: 1; }
+  .nav-cta:hover { color: var(--bg) !important; }
+  .nav-cta:hover::before { left: 0; }
+
+  /* ── HERO ── */
+  .post-hero {
+    padding: 10rem 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
+    pointer-events: none;
+  }
+  .post-hero > *:not(.post-hero-grid) { position: relative; z-index: 1; }
+  .post-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .post-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hover);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+  }
+  .post-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .post-read-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .post-meta-sep {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--border-hover);
+    flex-shrink: 0;
+  }
+  .post-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .post-title em { font-style: italic; color: var(--accent); }
+  .post-excerpt {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 640px;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .post-author-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .post-author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--border-hover);
+    flex-shrink: 0;
+  }
+  .post-author-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .post-author-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .post-author-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 0.1rem;
+  }
+
+  /* ── DIVIDER ── */
+  .post-divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    border: none;
+    border-top: 0.5px solid var(--border);
+  }
+
+  /* ── ARTICLE BODY ── */
+  .post-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 4rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 6rem;
+    align-items: start;
+  }
+  .post-content { min-width: 0; }
+
+  .post-content h2 {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--text);
+    margin: 2.75rem 0 1rem;
+  }
+  .post-content h2:first-child { margin-top: 0; }
+  .post-content h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text);
+    margin: 2rem 0 0.75rem;
+    font-style: italic;
+  }
+  .post-content p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+  }
+  .post-content strong { color: var(--text); font-weight: 500; }
+  .post-content em { color: var(--accent); font-style: italic; }
+
+  .post-content ul, .post-content ol {
+    margin: 0 0 1.4rem 1.25rem;
+    color: var(--text-mid);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .post-content li { margin-bottom: 0.5rem; }
+  .post-content li::marker { color: var(--accent); }
+
+  .post-content blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 0.75rem 0 0.75rem 1.25rem;
+    margin: 2rem 0;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── CODE BLOCK ── */
+  .post-content pre {
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hover);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .post-content code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+  }
+  .post-content pre code {
+    color: var(--text-mid);
+    background: none;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-left: 2px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 4px 4px 0;
+    margin: 2rem 0;
+  }
+  .callout-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .callout p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .callout p + p { margin-top: 0.75rem; }
+
+  /* ── STAT INLINE ── */
+  .stat-inline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    background: var(--accent-dim);
+    border: 0.5px solid rgba(200,245,90,0.2);
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 0.1rem;
+    vertical-align: middle;
+  }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-diagram {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 34px;
+    width: 1px;
+    height: calc(100% - 6px);
+    background: var(--border-hover);
+  }
+  .flow-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .flow-dot.accent {
+    background: var(--accent-dim);
+    border-color: rgba(200,245,90,0.3);
+  }
+  .flow-dot span {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .flow-text {
+    padding: 0.35rem 0 1.5rem;
+  }
+  .flow-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .flow-text span {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 14px;
+  }
+  .comparison-table th {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0.75rem 1rem;
+    border-bottom: 0.5px solid var(--border-hover);
+    text-align: left;
+  }
+  .comparison-table th:last-child { color: var(--accent); }
+  .comparison-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text-mid);
+    font-weight: 300;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .comparison-table td:first-child {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .comparison-table td.bad { color: rgba(240,237,230,0.45); }
+  .comparison-table td.good { color: var(--accent); font-weight: 400; }
+  .comparison-table tr:last-child td { border-bottom: none; }
+
+  /* ── WORKFLOW NODES ── */
+  .nodes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .node-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+  }
+  .node-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .node-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .node-desc strong { color: var(--text); font-weight: 500; }
+
+  /* ── SIDEBAR ── */
+  .post-sidebar {
+    position: sticky;
+    top: 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .sidebar-block {
+    border: 0.5px solid var(--border);
+    padding: 1.25rem;
+    border-radius: 4px;
+  }
+  .sidebar-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+  }
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .toc-list a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.2s;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .toc-list a::before {
+    content: '—';
+    color: var(--border-hover);
+    flex-shrink: 0;
+    font-size: 10px;
+    margin-top: 0.1rem;
+  }
+  .toc-list a:hover { color: var(--text); }
+  .toc-list a.active { color: var(--accent); }
+  .toc-list a.active::before { color: var(--accent); }
+
+  /* ── MOBILE TOC ── */
+  .toc-mobile { display: none; }
+  .toc-mobile[open] .toc-mobile-summary::after { transform: rotate(225deg); }
+  .toc-mobile-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.95rem 1.1rem;
+    user-select: none;
+  }
+  .toc-mobile-summary::-webkit-details-marker { display: none; }
+  .toc-mobile-summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    transform: rotate(45deg);
+    margin-right: 4px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .toc-mobile-body {
+    padding: 0.25rem 1.1rem 1.1rem;
+    border-top: 0.5px solid rgba(200,245,90,0.18);
+  }
+  .toc-mobile .toc-list { gap: 0.65rem; padding-top: 0.85rem; }
+  .toc-mobile .toc-list a { font-size: 13px; }
+  body.light-mode .toc-mobile-body { border-top-color: rgba(26,92,42,0.18); }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 0.5px solid var(--border-hover);
+    background: var(--bg3);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .post-footer {
+    border-top: 0.5px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 4rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .post-footer-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .post-footer-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    max-width: 380px;
+    line-height: 1.65;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hover);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-back:hover { border-color: var(--text-muted); background: var(--bg2); }
+
+  /* ── PROGRESS BAR ── */
+  .read-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { width: calc(100% - 2rem); top: 0.75rem; padding: 0.65rem 1rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    .post-hero { padding: 8rem 1.5rem 1.25rem; }
+    .post-author-row { border-bottom: none; padding-bottom: 0; }
+    .post-divider { padding: 0 1.5rem; }
+    .post-body { padding: 1.25rem 1.5rem 4rem; grid-template-columns: 1fr; gap: 2rem; }
+    .post-sidebar { position: static; }
+    .post-sidebar .sidebar-block.toc-desktop { display: none; }
+    .toc-mobile {
+      display: block;
+      background: var(--accent-dim);
+      border: 0.5px solid rgba(200,245,90,0.22);
+      border-radius: 4px;
+      order: -1;
+    }
+    body.light-mode .toc-mobile { border-color: rgba(26,92,42,0.22); }
+    .post-footer { padding: 2.5rem 1.5rem 4rem; flex-direction: column; align-items: flex-start; }
+    .comparison-table { font-size: 13px; }
+    .comparison-table th, .comparison-table td { padding: 0.65rem 0.75rem; }
+  }
+  @media (max-width: 480px) {
+    .post-hero { padding: 6rem 1.25rem 1rem; }
+    .post-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+    .post-excerpt { font-size: 15px; }
+    .post-divider { padding: 0 1.25rem; }
+    .post-body { padding: 1rem 1.25rem 3rem; }
+    .post-footer { padding: 2rem 1.25rem 3rem; }
+  }
+
+  body.light-mode {
+    --bg: #FFFFFF;
+    --bg2: #EEEEEE;
+    --bg3: #E3E3E3;
+    --border: rgba(0,0,0,0.10);
+    --border-hover: rgba(0,0,0,0.22);
+    --text: #111111;
+    --text-muted: rgba(17,17,17,0.48);
+    --text-mid: rgba(17,17,17,0.70);
+    --accent: #1A5C2A;
+    --accent-dim: rgba(26,92,42,0.09);
+  }
+  body.light-mode nav {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 0.5px solid rgba(0,0,0,0.10);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  }
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .theme-toggle svg {
+    width: 16px; height: 16px;
+    fill: currentColor;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .theme-toggle:hover svg { transform: rotate(20deg); }
+  .icon-moon { display: none; }
+  .icon-sun  { display: block; }
+  body.light-mode .icon-sun  { display: none; }
+  body.light-mode .icon-moon { display: block; }
+  body.light-mode .stat-inline {
+    background: var(--accent-dim);
+    border-color: rgba(26,92,42,0.25);
+  }
+  body.light-mode .tag {
+    background: #1A5C2A;
+    border-color: #1A5C2A;
+    color: #FFFFFF;
+  }
+  body.light-mode .read-progress { background: #2E8B45; }
+  body.light-mode .post-footer {
+    background: #FFFFFF;
+    border-top-color: rgba(0,0,0,0.10);
+  }
+  body.light-mode .post-footer-label { color: rgba(17,17,17,0.42); }
+  body.light-mode .post-footer-text { color: rgba(17,17,17,0.65); }
+  body.light-mode .btn-back {
+    color: #FFFFFF;
+    background: #111111;
+    border-color: #111111;
+  }
+  body.light-mode .btn-back:hover {
+    background: #2a2a2a;
+    border-color: #2a2a2a;
+  }
+  body.light-mode .comparison-table td.good { color: #1A5C2A; }
+  body.light-mode .node-badge { background: #1A5C2A; }
+  body.light-mode .flow-dot.accent { background: rgba(26,92,42,0.12); border-color: rgba(26,92,42,0.3); }
+
+  .get-in-touch {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .get-in-touch .arrow {
+    display: inline-block;
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .get-in-touch:hover .arrow { transform: translateX(4px); }
+</style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">KC.</a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#stack">Stack</a></li>
+    <li><a href="/#certifications">Certs</a></li>
+    <li><a href="/#articles" class="active">Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0-16a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zm9-9a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1zM4 12a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2h1zm14.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM18.364 18.364a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 0 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414z"/></svg>
+    </button>
+    <a href="/#contact" class="nav-cta"><span>Let's Talk</span></a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- POST HERO -->
+<div class="post-hero">
+  <div class="post-hero-grid"></div>
+  <div class="post-meta-row">
+    <span class="post-cat">Automation</span>
+    <span class="post-meta-sep"></span>
+    <span class="post-date">Apr 2024</span>
+    <span class="post-meta-sep"></span>
+    <span class="post-read-time">10 min read</span>
+  </div>
+
+  <h1 class="post-title">Stop Losing Webinar Registrations<br>to a Form: <em>One Click Does It All</em></h1>
+
+  <p class="post-excerpt">
+    Every click on your webinar email that doesn't convert is a registration you'll never recover. Build a Mautic → n8n → GoToWebinar automation that registers contacts the moment they click — no form, no redirect, no friction.
+  </p>
+
+  <div class="post-author-row">
+    <div class="post-author-avatar">
+      <img src="https://res.cloudinary.com/dg0jfyhm0/image/upload/kishan_nxe9pq" alt="Kishan Chauhan">
+    </div>
+    <div>
+      <div class="post-author-name">Kishan Chauhan</div>
+      <div class="post-author-role">Growth Marketer & Marketing Ops</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="post-body">
+  <details class="toc-mobile">
+    <summary class="toc-mobile-summary">
+      <span>In this article</span>
+    </summary>
+    <div class="toc-mobile-body">
+      <ul class="toc-list">
+        <li><a href="#the-problem">The Conversion Problem</a></li>
+        <li><a href="#how-it-works">How the Automation Works</a></li>
+        <li><a href="#prerequisites">What You Need</a></li>
+        <li><a href="#setup">Setting It Up</a></li>
+        <li><a href="#the-email-link">The Smart Email Link</a></li>
+        <li><a href="#the-workflow">Building the n8n Workflow</a></li>
+        <li><a href="#duplicates">Handling Duplicate Clicks</a></li>
+        <li><a href="#multiple-webinars">Multiple Webinars</a></li>
+        <li><a href="#impact">Real-World Impact</a></li>
+        <li><a href="#is-it-right">Is This Right for You?</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <article class="post-content">
+
+    <p>You craft a compelling email. The subject line lands. Open rates look healthy. Click rates are respectable. Then you check your GoToWebinar dashboard and see a registration count that's a fraction of your clicks.</p>
+
+    <p>The gap isn't your copy. It's the form.</p>
+
+    <p>Between the click and the registration sits a page asking your prospects to type in their name and email — information you already have, that your marketing platform already holds, that they already gave you when they opted into your list. That moment of friction is where most of your registrations die.</p>
+
+    <p>This post walks through an automation that eliminates that gap entirely. A contact clicks your email. They're registered. A confirmation and calendar invite land in their inbox. They never see a form.</p>
+
+    <div class="callout">
+      <div class="callout-label">What you'll build</div>
+      <p>A one-click webinar registration flow using <strong>Mautic</strong> (email), <strong>n8n</strong> (automation engine), and <strong>GoToWebinar</strong> (webinar platform). Contact data stored in Mautic is passed directly to GoToWebinar via API on click — no intermediate form, no manual data entry. Setup time: a few hours. Maintenance per webinar: 30 seconds.</p>
+    </div>
+
+    <h2 id="the-problem">Why Registration Forms Are Killing Your Conversions</h2>
+
+    <p>Consider the standard webinar funnel. You send an email to your list. Interested contacts click the link. They land on a registration page. They complete the form. They receive a confirmation.</p>
+
+    <p>That's five steps between intent and registration — and every step loses people. The form is the worst offender. You're asking engaged contacts to re-enter data you already have: first name, last name, email. In some cases, company and job title too. For what? You have all of it. You're just making them type it again.</p>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Standard form funnel</th>
+          <th>One-click automation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Email sends</td>
+          <td class="bad">1,000</td>
+          <td class="good">1,000</td>
+        </tr>
+        <tr>
+          <td>Link clicks</td>
+          <td class="bad">1,000</td>
+          <td class="good">1,000</td>
+        </tr>
+        <tr>
+          <td>Form completions</td>
+          <td class="bad">~400 (40% of clicks)</td>
+          <td class="good">N/A — no form</td>
+        </tr>
+        <tr>
+          <td>Registrations</td>
+          <td class="bad">400</td>
+          <td class="good">~950 (accounting for bots and bounces)</td>
+        </tr>
+        <tr>
+          <td>Conversion on clicks</td>
+          <td class="bad">40%</td>
+          <td class="good">~95%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>That's not a marginal improvement. That's more than double the registrations from the same email campaign, with zero additional budget or creative effort. The work was already done when they clicked.</p>
+
+    <blockquote>
+      "The best marketing automation doesn't just save time. It removes obstacles that were silently costing you results."
+    </blockquote>
+
+    <h2 id="how-it-works">How the Automation Works</h2>
+
+    <p>The logic is straightforward. Mautic knows who each contact is. Instead of sending them to a form to re-enter that information, the email link carries their data directly — encoded in the URL. When they click, n8n catches that click, extracts the contact details, and fires an API call to GoToWebinar to register them instantly.</p>
+
+    <p>Here's the complete flow:</p>
+
+    <div class="flow-diagram">
+      <div class="flow-step">
+        <div class="flow-dot accent"><span>1</span></div>
+        <div class="flow-text">
+          <strong>Contact clicks "I'm Interested" in email</strong>
+          <span>Intent is captured — no form in sight</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot"><span>2</span></div>
+        <div class="flow-text">
+          <strong>Mautic populates contact data into the URL</strong>
+          <span>Email, first name, last name + webinar key embedded as parameters</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot"><span>3</span></div>
+        <div class="flow-text">
+          <strong>n8n webhook receives the click</strong>
+          <span>Parses the URL parameters and identifies the contact</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot"><span>4</span></div>
+        <div class="flow-text">
+          <strong>n8n calls GoToWebinar's API</strong>
+          <span>Registers the contact against the specific webinar key</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot accent"><span>5</span></div>
+        <div class="flow-text">
+          <strong>GoToWebinar sends confirmation + calendar invite</strong>
+          <span>Full GoToWebinar post-registration experience — nothing changes for the attendee</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot"><span>6</span></div>
+        <div class="flow-text">
+          <strong>n8n redirects contact to a thank-you page</strong>
+          <span>Smooth landing after the click — no dead ends</span>
+        </div>
+      </div>
+    </div>
+
+    <p>The entire sequence runs in under three seconds. From the contact's perspective, they clicked a button and immediately landed on a confirmation page. The registration, the API call, the GoToWebinar confirmation email — all of it happened in the background.</p>
+
+    <h2 id="prerequisites">What You Need Before You Start</h2>
+
+    <ul>
+      <li><strong>Mautic</strong> — self-hosted or cloud. Your email marketing platform.</li>
+      <li><strong>n8n</strong> — your automation engine. n8n.cloud is the easiest starting point; self-hosted works identically.</li>
+      <li><strong>GoToWebinar</strong> — your webinar platform with at least one webinar created.</li>
+      <li><strong>A GoToWebinar developer app</strong> — free to create at <code>developer.goto.com</code>. You'll need the Client ID and Client Secret to authorise n8n.</li>
+      <li><strong>Complete contact data in Mautic</strong> — the automation pulls first name, last name, and email from each contact's record. Contacts missing any of these fields will fail to register.</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-label">Before you build</div>
+      <p>Run a quick data quality check in Mautic. Filter your list for contacts missing first name, last name, or email. Either enrich those records or exclude them from webinar campaigns — GoToWebinar's API requires all three fields and will return an error if any are absent.</p>
+    </div>
+
+    <h2 id="setup">Setting It Up: The Five Phases</h2>
+
+    <h3>Phase 1 — Create a GoToWebinar Developer App</h3>
+
+    <p>Head to <code>developer.goto.com</code>, sign in with your GoToWebinar account, and create a new app. Give it a name (anything works — it's internal), set the redirect URI to your n8n instance URL, and save. You'll receive a Client ID and Client Secret. Keep these — you'll need them in Phase 2.</p>
+
+    <h3>Phase 2 — Connect GoToWebinar to n8n</h3>
+
+    <p>In n8n, go to Credentials and create a new GoToWebinar OAuth2 credential. Enter your Client ID and Secret, then click to authorise the connection. You'll be redirected to GoToWebinar to approve access. This is a one-time setup — once done, all future workflows can use the same credential.</p>
+
+    <h3>Phase 3 — Build the n8n Workflow</h3>
+
+    <p>Create a new workflow in n8n. The workflow has five core nodes:</p>
+
+    <div class="nodes-list">
+      <div class="node-item">
+        <span class="node-badge">Webhook</span>
+        <div class="node-desc"><strong>Entry point.</strong> Receives the GET request when a contact clicks the email link. Returns a 200 immediately to avoid browser timeout while the rest of the workflow processes.</div>
+      </div>
+      <div class="node-item">
+        <span class="node-badge">Code</span>
+        <div class="node-desc"><strong>Data extraction.</strong> Parses the URL query parameters — email, firstname, lastname, and webinar_key — from the incoming webhook payload. Validates that all required fields are present before proceeding.</div>
+      </div>
+      <div class="node-item">
+        <span class="node-badge">HTTP Request</span>
+        <div class="node-desc"><strong>Registration call.</strong> Posts to GoToWebinar's registrants API endpoint using the extracted contact data and webinar key. Uses the OAuth2 credential from Phase 2 for authentication.</div>
+      </div>
+      <div class="node-item">
+        <span class="node-badge">IF</span>
+        <div class="node-desc"><strong>Duplicate handler.</strong> Checks the API response for a "registrant already exists" error code. Routes duplicate clicks to an "already registered" redirect instead of throwing an error.</div>
+      </div>
+      <div class="node-item">
+        <span class="node-badge">Respond to Webhook</span>
+        <div class="node-desc"><strong>Redirect.</strong> Returns a 302 redirect to the appropriate confirmation page — success or already-registered — completing the contact's browser journey.</div>
+      </div>
+    </div>
+
+    <h3>Phase 4 — Update the Mautic Email</h3>
+
+    <p>The only change needed in Mautic is replacing your existing registration page link with the n8n webhook URL. You don't need to rebuild the email or change any other element.</p>
+
+    <h3>Phase 5 — Test and Activate</h3>
+
+    <p>Create a contact record in Mautic with your own details. Send a test email to that contact. Click the button in the email. Check GoToWebinar — you should appear as a registrant within seconds. Verify the confirmation email arrives. Then activate the n8n workflow.</p>
+
+    <h2 id="the-email-link">The Smart Email Link</h2>
+
+    <p>The mechanism that makes this work is Mautic's contact field tokens. When Mautic sends an email, it replaces token placeholders like <code>{contactfield=email}</code> with the actual value from that contact's record before delivery. Every recipient gets a unique link with their own data embedded in it.</p>
+
+    <p>Your "I'm Interested" button should point to:</p>
+
+    <pre><code>https://your-n8n-instance.com/webhook/webinar-register
+  ?email={contactfield=email}
+  &firstname={contactfield=firstname}
+  &lastname={contactfield=lastname}
+  &webinar_key=YOUR_WEBINAR_KEY_HERE</code></pre>
+
+    <p>Replace <code>YOUR_WEBINAR_KEY_HERE</code> with the actual key for your webinar. You can find this in GoToWebinar's URL when viewing a webinar — it's the numeric string in the registration link.</p>
+
+    <div class="callout">
+      <div class="callout-label">Security note</div>
+      <p>Embedding contact data in URL parameters is a standard practice for this pattern, but it means the email address is visible in the browser's address bar. For most B2B webinar use cases this is acceptable. If your audience includes privacy-sensitive sectors — healthcare, finance, legal — consider adding a short-lived token layer in the n8n workflow to obscure the raw email from the URL.</p>
+    </div>
+
+    <h2 id="the-workflow">Inside the n8n Workflow</h2>
+
+    <p>When the webhook receives the click, the first Code node extracts and validates the parameters. A minimal validation check looks like this:</p>
+
+    <pre><code>const { email, firstname, lastname, webinar_key } = $input.first().json.query;
+
+if (!email || !firstname || !lastname || !webinar_key) {
+  throw new Error('Missing required registration fields');
+}
+
+return [{ json: { email, firstname, lastname, webinar_key } }];</code></pre>
+
+    <p>The HTTP Request node then posts to GoToWebinar's registrants endpoint. The request body maps directly to the fields GoToWebinar expects:</p>
+
+    <pre><code>POST https://api.getgo.com/G2W/rest/v2/organizers/{organizerKey}/webinars/{webinarKey}/registrants
+
+{
+  "firstName": "{{ $json.firstname }}",
+  "lastName":  "{{ $json.lastname }}",
+  "email":     "{{ $json.email }}"
+}</code></pre>
+
+    <p>The webinar key comes from the URL parameter. The organizer key comes from your GoToWebinar OAuth2 credential — n8n surfaces it automatically when you use the credential.</p>
+
+    <div class="callout">
+      <div class="callout-label">Finding your webinar key</div>
+      <p>Open the webinar in GoToWebinar and look at the registration URL. It will contain a long numeric string — that's your webinar key. It's also accessible via GoToWebinar's API if you want to fetch it programmatically rather than copy-pasting it manually.</p>
+    </div>
+
+    <h2 id="duplicates">Handling Duplicate Clicks</h2>
+
+    <p>Contacts click things twice. They forward emails to colleagues who are also on your list. Someone's email client pre-fetches links for spam scanning. All of these generate duplicate webhook hits for the same contact and webinar.</p>
+
+    <p>GoToWebinar returns a <code>409 Conflict</code> response with a specific error body when a contact is already registered. The IF node in the workflow checks for this response code and routes it separately — the contact is redirected to an "you're already registered" page rather than seeing an error or, worse, being silently dropped.</p>
+
+    <p>This matters for trust. A contact who clicks twice and hits a blank page or an error will wonder whether their first registration worked. A clear "you're already registered — here's your join link" page removes that doubt entirely.</p>
+
+    <h2 id="multiple-webinars">Running Multiple Webinars</h2>
+
+    <p>This is where the architecture pays off cleanly. One workflow handles every webinar you run — there's nothing to rebuild, reconfigure, or duplicate.</p>
+
+    <p>Each GoToWebinar has a unique webinar key. When you create a new webinar and build its Mautic email campaign, the only variable you change is the <code>webinar_key</code> parameter in the email link. <span class="stat-inline">30 seconds</span> of work per new webinar, indefinitely.</p>
+
+    <p>The n8n workflow uses the webinar key to route the API call to the correct webinar automatically. It doesn't need to know anything about the webinar in advance — the key is the only identifier it needs.</p>
+
+    <div class="callout">
+      <div class="callout-label">Organising multiple webinars</div>
+      <p>If you want to track registration source by webinar in your analytics, consider adding a <code>campaign_id</code> parameter to the webhook URL alongside the webinar key. This lets you segment registrations in GoToWebinar's reporting by which email campaign drove them — useful when you're running several webinars in a month from different audience segments.</p>
+    </div>
+
+    <h2 id="impact">The Real-World Impact</h2>
+
+    <p>The conversion improvement is significant, but it's not the only benefit. Consider what else changes when you remove the form:</p>
+
+    <ul>
+      <li><strong>Show-up rates improve alongside registration rates.</strong> Contacts who registered in a single frictionless click have higher intent than those who laboriously filled out a form. The barrier to registration was lower, but the signal of interest was the same — they clicked your email. Show rates on one-click registrations typically run higher than form-registered contacts.</li>
+      <li><strong>No data entry errors.</strong> Form submissions introduce typos — misspelled names, wrong email domains, extra spaces. API registration from Mautic data uses the exact data you already have on file. No silent bounces to confirmation emails, no "John Smtih" in GoToWebinar.</li>
+      <li><strong>No duplicate management.</strong> When someone submits a form twice (it happens), you get duplicate registrations. The API layer handles duplicates gracefully with the 409 check. One registration per contact, regardless of how many times they click.</li>
+      <li><strong>Post-registration workflow is unchanged.</strong> GoToWebinar still sends its standard confirmation email, calendar invite, and reminder sequence. Your attendees get the same experience they always have. Nothing downstream breaks.</li>
+    </ul>
+
+    <h2 id="is-it-right">Is This Right for Your Organisation?</h2>
+
+    <p>This setup delivers the most value in specific contexts. It works best when you have an established contact list in Mautic with complete data — first name, last name, and email filled in for the audience you're targeting. It's most useful when you run webinars regularly, at least monthly, so the one-time setup cost amortises across many campaigns. And it's designed for teams currently losing registrations to form drop-off, which is most teams running webinars from an email list.</p>
+
+    <p>It's less suited for one-off webinars with no ongoing cadence — the setup is worth it after the first few runs, not necessarily for a single event. It also requires some technical comfort to configure n8n and handle OAuth2 credentials for the GoToWebinar API. If your team has never touched an automation tool, factor in some ramp-up time before the first campaign.</p>
+
+    <p>Webinars requiring extensive custom registration fields — specific job title taxonomies, multi-select company size brackets, custom questions GoToWebinar collects at registration — won't translate directly. GoToWebinar's API supports passing custom fields, but you'd need to map those fields from Mautic data, which requires them to exist and be populated in the first place.</p>
+
+    <p>For everyone else: the initial build takes a few hours. It runs indefinitely after that with zero maintenance. The time investment pays back in the first campaign it runs — and every campaign after that is a free conversion lift.</p>
+
+    <blockquote>
+      Every step between intent and action costs you conversions. This automation eliminates the most expensive one.
+    </blockquote>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="post-sidebar">
+    <div class="sidebar-block toc-desktop">
+      <div class="sidebar-label">In this article</div>
+      <ul class="toc-list">
+        <li><a href="#the-problem">The Conversion Problem</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#prerequisites">What You Need</a></li>
+        <li><a href="#setup">Setting It Up</a></li>
+        <li><a href="#the-email-link">The Smart Email Link</a></li>
+        <li><a href="#the-workflow">Inside the Workflow</a></li>
+        <li><a href="#duplicates">Duplicate Clicks</a></li>
+        <li><a href="#multiple-webinars">Multiple Webinars</a></li>
+        <li><a href="#impact">Real-World Impact</a></li>
+        <li><a href="#is-it-right">Is It Right for You?</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-label">Tags</div>
+      <div class="tag-cloud">
+        <span class="tag">n8n</span>
+        <span class="tag">Mautic</span>
+        <span class="tag">GoToWebinar</span>
+        <span class="tag">Automation</span>
+        <span class="tag">Webinars</span>
+        <span class="tag">Marketing Ops</span>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-label">Written by</div>
+      <div style="font-size:13px; color: var(--text); margin-bottom: 0.25rem;">Kishan Chauhan</div>
+      <div style="font-family: var(--mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;">Growth Marketer</div>
+      <a href="/#contact" class="get-in-touch">Get in touch <span class="arrow">→</span></a>
+    </div>
+  </aside>
+</div>
+
+<!-- POST FOOTER -->
+<div class="post-footer">
+  <div class="post-footer-left">
+    <div class="post-footer-label">More from Kishan</div>
+    <p class="post-footer-text">If this was useful, the rest of the site covers the systems behind the strategy — automation pipelines, CRM architecture, and multi-brand demand gen.</p>
+  </div>
+  <a href="/blog" class="btn-back">
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Articles
+  </a>
+</div>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer-overlay" id="mobileDrawerOverlay" aria-hidden="true"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="mobile-drawer-header">
+    <a href="/" class="mobile-drawer-logo">KC.</a>
+    <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+    </button>
+  </div>
+  <ul class="mobile-drawer-nav">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#stack">Stack</a></li>
+    <li><a href="/#certifications">Certs</a></li>
+    <li><a href="/#articles" class="active">Articles</a></li>
+  </ul>
+  <div class="mobile-drawer-cta">
+    <a href="/#contact" class="drawer-cta-primary">Let's Talk</a>
+  </div>
+</aside>
+
+<script>
+  // ── MOBILE DRAWER ──
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('mobileDrawer');
+  const drawerOverlay = document.getElementById('mobileDrawerOverlay');
+  const drawerClose = document.getElementById('mobileDrawerClose');
+
+  function openDrawer() {
+    drawer.classList.add('is-open');
+    drawerOverlay.classList.add('is-open');
+    hamburger.classList.add('is-open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    drawerOverlay.classList.remove('is-open');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger) hamburger.addEventListener('click', () => {
+    drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+  });
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.mobile-drawer-nav a, .mobile-drawer-cta a').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+
+  // ── THEME TOGGLE ──
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+    });
+  }
+
+  // ── READING PROGRESS BAR ──
+  const bar = document.getElementById('readProgress');
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop;
+    const total = doc.scrollHeight - doc.clientHeight;
+    bar.style.width = (scrolled / total * 100) + '%';
+  });
+
+  // ── ACTIVE TOC HIGHLIGHT ──
+  const headings = document.querySelectorAll('.post-content h2[id], .post-content h3[id]');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  headings.forEach(h => observer.observe(h));
+</script>
+
+</body>
+</html>
