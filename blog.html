@@ -1045,47 +1045,7 @@
   document.querySelectorAll('.mobile-drawer-nav a, .mobile-drawer-cta a').forEach(l => l.addEventListener('click', closeDrawer));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
-  // ── POSTS DATA — update this array when adding a new post ──
-  // Keep in sync with /posts.json (same structure).
-  // Newest post first = becomes the featured card automatically.
-  const POSTS_DATA = [
-    {
-      slug:        "crm-nobody-updates",
-      title:       "The CRM Nobody Updates (And How to Fix It)",
-      titleHtml:   "The CRM <em>Nobody</em> Updates (And How to Fix It)",
-      category:    "Marketing Ops",
-      date:        "2024-03-01",
-      dateDisplay: "Mar 2024",
-      readTime:    "8 min",
-      excerpt:     "Sales teams don't ignore CRMs because they're lazy — they ignore them because the CRM creates work without returning value. Here's how to reverse that.",
-      image:       "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776053/2150038414_g6owxz.jpg",
-      tags:        ["CRM", "Sales Ops", "HubSpot", "RevOps"]
-    },
-    {
-      slug:        "n8n-lead-enrichment-workflow",
-      title:       "Building Your First n8n Workflow for Lead Enrichment",
-      titleHtml:   "Building Your First <em>n8n</em> Workflow for Lead Enrichment",
-      category:    "Automation",
-      date:        "2024-02-01",
-      dateDisplay: "Feb 2024",
-      readTime:    "9 min",
-      excerpt:     "Form submission → Clay enrichment → CRM entry → Slack notification. A real automation walkthrough that goes live in under 15 minutes.",
-      image:       "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs",
-      tags:        ["n8n", "Lead Enrichment", "Marketing Automation"]
-    },
-    {
-      slug:        "why-b2b-email-campaign-fail",
-      title:       "Why Most B2B Email Campaigns Fail Before They're Sent",
-      titleHtml:   "Why Most B2B Email Campaigns <em>Fail</em> Before They're Sent",
-      category:    "Demand Generation",
-      date:        "2024-01-01",
-      dateDisplay: "Jan 2024",
-      readTime:    "7 min",
-      excerpt:     "The problem isn't copy or timing. It's segmentation logic and intent misalignment — issues baked in before anyone hits send.",
-      image:       "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776051/123795_h5ys8h.jpg",
-      tags:        ["B2B Email", "Segmentation", "Marketing Ops"]
-    }
-  ];
+  // ── POSTS — loaded from /posts.json ──
   const arrowSvg = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
   const arrowDiagSvg = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
 
@@ -1169,44 +1129,50 @@
     });
   }
 
-  function renderPosts() {
-    // Sort newest first by date
-    const posts = [...POSTS_DATA].sort((a, b) => new Date(b.date) - new Date(a.date));
+  async function loadPosts() {
+    try {
+      const res = await fetch('/posts.json');
+      if (!res.ok) throw new Error('Failed to load posts.json');
+      const posts = await res.json();
 
-    // Featured = first (newest)
-    const featured = posts[0];
-    const rest = posts.slice(1);
+      // Sort newest first — index 0 becomes featured
+      posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-    // Render featured
-    const featuredWrap = document.getElementById('featured-wrap');
-    if (featured && featuredWrap) {
-      featuredWrap.dataset.category = featured.category;
-      featuredWrap.innerHTML = buildFeaturedCard(featured);
+      const featured = posts[0];
+      const rest = posts.slice(1);
+
+      const featuredWrap = document.getElementById('featured-wrap');
+      if (featured && featuredWrap) {
+        featuredWrap.dataset.category = featured.category;
+        featuredWrap.innerHTML = buildFeaturedCard(featured);
+      }
+
+      const grid = document.getElementById('cards-grid');
+      if (grid) {
+        grid.innerHTML = rest.map(buildPostCard).join('');
+      }
+
+      // Build filter buttons from unique categories in the data
+      const categories = [...new Set(posts.map(p => p.category))];
+      const filterBar = document.getElementById('filter-bar');
+      if (filterBar) {
+        categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.className = 'filter-btn';
+          btn.dataset.filter = cat;
+          btn.textContent = cat;
+          filterBar.appendChild(btn);
+        });
+      }
+
+      initFilters();
+
+    } catch (err) {
+      console.error('Posts load error:', err);
     }
-
-    // Render grid
-    const grid = document.getElementById('cards-grid');
-    if (grid) {
-      grid.innerHTML = rest.map(buildPostCard).join('');
-    }
-
-    // Build filter buttons from unique categories
-    const categories = [...new Set(posts.map(p => p.category))];
-    const filterBar = document.getElementById('filter-bar');
-    if (filterBar) {
-      categories.forEach(cat => {
-        const btn = document.createElement('button');
-        btn.className = 'filter-btn';
-        btn.dataset.filter = cat;
-        btn.textContent = cat;
-        filterBar.appendChild(btn);
-      });
-    }
-
-    initFilters();
   }
 
-  renderPosts();
+  loadPosts();
 </script>
 </body>
 </html>
