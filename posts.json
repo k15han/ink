@@ -1,5 +1,23 @@
 [
   {
+    "slug": "webinar-one-click-registration",
+    "title": "Stop Losing Webinar Registrations to a Form: One Click Does It All",
+    "titleHtml": "Stop Losing Webinar Registrations to a Form: <em>One Click Does It All</em>",
+    "category": "Automation",
+    "date": "2024-04-01",
+    "dateDisplay": "Apr 2024",
+    "readTime": "10 min",
+    "excerpt": "Build a Mautic \u2192 n8n \u2192 GoToWebinar automation that registers contacts the moment they click your email. No form, no friction, no wasted clicks.",
+    "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs",
+    "tags": [
+      "n8n",
+      "Mautic",
+      "GoToWebinar",
+      "Webinars",
+      "Marketing Ops"
+    ]
+  },
+  {
     "slug": "crm-nobody-updates",
     "title": "The CRM Nobody Updates (And How to Fix It)",
     "titleHtml": "The CRM <em>Nobody</em> Updates (And How to Fix It)",
@@ -7,9 +25,14 @@
     "date": "2024-03-01",
     "dateDisplay": "Mar 2024",
     "readTime": "8 min",
-    "excerpt": "Sales teams don't ignore CRMs because they're lazy — they ignore them because the CRM creates work without returning value. Here's how to reverse that.",
+    "excerpt": "Sales teams don't ignore CRMs because they're lazy \u2014 they ignore them because the CRM creates work without returning value. Here's how to reverse that.",
     "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776053/2150038414_g6owxz.jpg",
-    "tags": ["CRM", "Sales Ops", "HubSpot", "RevOps"]
+    "tags": [
+      "CRM",
+      "Sales Ops",
+      "HubSpot",
+      "RevOps"
+    ]
   },
   {
     "slug": "n8n-lead-enrichment-workflow",
@@ -19,9 +42,13 @@
     "date": "2024-02-01",
     "dateDisplay": "Feb 2024",
     "readTime": "9 min",
-    "excerpt": "Form submission → Clay enrichment → CRM entry → Slack notification. A real automation walkthrough that goes live in under 15 minutes.",
+    "excerpt": "Form submission \u2192 Clay enrichment \u2192 CRM entry \u2192 Slack notification. A real automation walkthrough that goes live in under 15 minutes.",
     "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_webp/887_cqaxgs",
-    "tags": ["n8n", "Lead Enrichment", "Marketing Automation"]
+    "tags": [
+      "n8n",
+      "Lead Enrichment",
+      "Marketing Automation"
+    ]
   },
   {
     "slug": "why-b2b-email-campaign-fail",
@@ -31,8 +58,12 @@
     "date": "2024-01-01",
     "dateDisplay": "Jan 2024",
     "readTime": "7 min",
-    "excerpt": "The problem isn't copy or timing. It's segmentation logic and intent misalignment — issues baked in before anyone hits send.",
+    "excerpt": "The problem isn't copy or timing. It's segmentation logic and intent misalignment \u2014 issues baked in before anyone hits send.",
     "image": "https://res.cloudinary.com/dg0jfyhm0/image/upload/f_auto,q_auto/v1776776051/123795_h5ys8h.jpg",
-    "tags": ["B2B Email", "Segmentation", "Marketing Ops"]
+    "tags": [
+      "B2B Email",
+      "Segmentation",
+      "Marketing Ops"
+    ]
   }
 ]
